@@ -1,0 +1,669 @@
+/* An optional follow-up lives beside the completed example. The sheet covers
+   the old solution so both pictures can never look like one problem. */
+body button.solo-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 6px auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 6px 14px 6px 8px;
+  background: #e4f5ff;
+  border: 2px solid #16699b;
+  color: #103d60;
+  border-radius: 17px;
+  font: 900 1.07rem/1.2 var(--font-display);
+  box-shadow: 0 3px #16699b;
+}
+body button.solo-start[data-outcome="alone"] {
+  color: #0c582b;
+  background: #e4fae7;
+  border-color: #18703f;
+  box-shadow: 0 3px #18703f;
+}
+.solo-start-art {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  width: 39px;
+  height: 39px;
+  flex: none;
+  color: #123e60;
+  background: #ffdc73;
+}
+[data-outcome="alone"] .solo-start-art {
+  color: white;
+  background: #14713a;
+}
+body button.solo-start > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body button.solo-start > svg {
+  flex: none;
+}
+body:has(dialog.solo-sheet[open]) {
+  overflow: hidden;
+}
+body dialog.solo-sheet {
+  color: #123e60;
+  background: white;
+  padding: 0;
+  margin: auto;
+  width: min(448px, calc(100% - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 18px);
+  border: 2px solid #17486a;
+  border-radius: 24px;
+  overscroll-behavior: contain;
+  overflow: auto;
+  font-family: var(--font-display);
+  box-shadow: 0 10px 0 #132f4830;
+}
+.solo-sheet::backdrop {
+  background: rgb(7 33 54 / 68%);
+}
+.solo-page {
+  container-type: inline-size;
+  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 0 clamp(10px, 3vw, 20px) 20px;
+}
+.solo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 2px solid #d8e7f2;
+}
+.solo-path,
+.solo-actions,
+.solo-finish,
+.solo-kept {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.solo-path {
+  flex-direction: row;
+  gap: 5px;
+  color: #356789;
+}
+.solo-path span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: max(37px, 1.5em);
+  height: max(37px, 1.5em);
+  line-height: 1;
+  border: 2px solid #b3d0e5;
+  background: white;
+  border-radius: 12px;
+}
+.solo-path span[data-on="true"] {
+  background: #ffdb71;
+  color: #513b09;
+  border-color: #97660f;
+}
+.solo-page[data-outcome="alone"] .solo-path span {
+  color: #145f31;
+  background: #ecfbec;
+  border-color: #218346;
+}
+body .solo-page .solo-close {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px;
+}
+.solo-page .solo-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font: 900 clamp(1.26rem, 6.4cqi, 1.6rem)/1.15 var(--font-display);
+  color: #123e60;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.solo-heading svg {
+  flex: none;
+}
+.solo-page[data-outcome="alone"] .solo-heading {
+  color: #166633;
+}
+.solo-picture {
+  background: #eaf6ff;
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 7px;
+  padding: 10px;
+}
+.solo-picture .solo-prompt,
+.solo-finish p {
+  margin: 0;
+  line-height: 1.24;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  color: #183e5d;
+  text-wrap: balance;
+}
+.solo-art {
+  display: block;
+  width: min(100%, 302px);
+  height: auto;
+  overflow: visible;
+}
+.solo-sign {
+  padding: 2px 11px;
+  border-radius: 10px;
+  background: white;
+  max-width: 100%;
+  font: 900 clamp(1.16rem, 6cqi, 1.5rem)/1.24 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.solo-objects,
+.solo-set {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.solo-objects {
+  width: 100%;
+  flex-direction: column;
+}
+.solo-set {
+  max-width: 256px;
+}
+body .solo-sheet button.solo-piece,
+.solo-removed {
+  border: 2px solid transparent;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  min-height: 46px;
+  border-radius: 13px;
+  background: white;
+  padding: 0;
+  touch-action: manipulation;
+}
+.solo-piece svg,
+.solo-removed svg {
+  width: 40px;
+  height: 40px;
+}
+body .solo-sheet button.solo-piece[aria-pressed="true"] {
+  background: #ffe8a6;
+  border-color: #9e6306;
+}
+.solo-join {
+  font: 900 1.45rem/1 var(--font-display);
+}
+.solo-context {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+}
+.solo-context:empty {
+  display: none;
+}
+.solo-context[data-compact="true"]:has(> .solo-picture) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.solo-context[data-compact="true"] .solo-picture {
+  padding: 6px;
+}
+.solo-mini,
+.solo-mini svg {
+  display: block;
+  width: clamp(22px, 8.8cqi, 31px);
+  height: auto;
+}
+.solo-context[data-compact="true"] .solo-objects,
+.solo-context[data-compact="true"] .solo-set {
+  gap: 1px;
+}
+.solo-context[data-compact="true"] .solo-join {
+  font-size: 20px;
+  line-height: 1;
+}
+.solo-context[data-compact="true"] .solo-art {
+  max-width: 195px;
+}
+@container (max-width:16rem) {
+  .solo-context[data-compact="true"]:has(> .solo-picture) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 650px) {
+  .solo-page {
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+  .solo-header {
+    padding: 5px 0;
+  }
+  body .solo-sheet button.solo-method.quiet {
+    min-height: 65px;
+    padding-block: 1px;
+  }
+  .solo-page[data-stage="method"] .solo-method .reason-drawing {
+    max-width: 186px;
+  }
+  .solo-page .solo-actions button {
+    min-height: 46px;
+  }
+}
+.practice-result > button.solo-start,
+.review-block > button.solo-start,
+.lab-complete > button.solo-start {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+}
+.solo-chosen {
+  justify-self: center;
+}
+body .solo-page button.solo-chosen {
+  font-size: 1.22rem;
+  min-height: 46px;
+  line-height: 1.1;
+  padding: 5px 17px;
+}
+.solo-choices {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.solo-choices[data-field="number"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.solo-choices .step-coach {
+  margin-bottom: 10px;
+}
+body .solo-sheet button:is(.solo-number, .solo-method).quiet {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #326d95;
+  background: white;
+  color: #133e60;
+  border-radius: 15px;
+  box-shadow: 0 3px #326d95;
+  margin: 0;
+  position: relative;
+  gap: 7px;
+  padding: 7px;
+  min-height: 62px;
+  line-height: 1.15;
+  width: 100%;
+}
+body .solo-sheet button.solo-number.quiet {
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 8cqi, 1.85rem);
+  padding: 7px 1px;
+}
+.solo-number b {
+  font-weight: 950;
+  white-space: nowrap;
+}
+.solo-number[data-long="true"] b {
+  font-size: clamp(1rem, 5cqi, 1.32rem);
+}
+.solo-number .choice-dots {
+  width: min(90%, 71px);
+  height: auto;
+  display: block;
+}
+body .solo-sheet button.solo-method.quiet {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr);
+  padding: 4px 12px;
+  min-height: 80px;
+}
+.solo-page .solo-method .reason-drawing,
+.solo-kept .reason-drawing {
+  display: block;
+  width: min(100%, 233px);
+  height: auto;
+  justify-self: center;
+  margin: 0 auto;
+}
+.solo-kept {
+  padding: 4px 9px;
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr);
+  border-radius: 13px;
+  background: #e6f8e9;
+  color: #136633;
+}
+.solo-radio {
+  border: 2px solid #346784;
+  border-radius: 50%;
+  height: 23px;
+  width: 23px;
+  background: white;
+}
+[aria-pressed="true"] .solo-radio {
+  background: #145d96;
+  box-shadow: inset 0 0 0 4px white;
+}
+body .solo-sheet .solo-choices button.quiet[data-previous="true"]:not([aria-pressed="true"]) {
+  border-style: dashed;
+  background: #f4f6f8;
+  box-shadow: none;
+}
+body .solo-sheet .solo-choices button:is(.solo-number, .solo-method)[aria-pressed="true"] {
+  border-color: #08538b;
+  background-color: #d8efff;
+  box-shadow: 0 3px #08538b;
+}
+body .solo-sheet .solo-choices:has(> .step-coach[data-end="true"]) button.quiet[data-coach-match="true"] {
+  background: #fff6cd;
+  color: #422e13;
+  border-color: #955a0a;
+  box-shadow: 0 0 0 2px #efb837;
+}
+.solo-page .solo-actions,
+.solo-finish {
+  gap: 12px;
+  margin-top: 4px;
+}
+.solo-actions button,
+.solo-finish button,
+.solo-page .repair-back {
+  min-height: 50px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  scroll-margin-block: 16px;
+}
+.solo-page .solo-check {
+  flex: 1 0 auto;
+}
+.solo-page .solo-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  justify-items: stretch;
+}
+.solo-finish p {
+  flex-basis: 100%;
+}
+.solo-sheet button:focus-visible,
+body button.solo-start:focus-visible {
+  outline: 3px solid #13324d;
+  outline-offset: 3px;
+}
+@container (max-width:20rem) {
+  .solo-choices[data-field="number"]:has([data-long="true"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .solo-number[data-long="true"] b {
+    font-size: 1.25rem;
+  }
+  .solo-page .solo-method .reason-drawing {
+    max-width: 206px;
+  }
+}
+@container (max-width:14rem) {
+  .solo-choices[data-field="number"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .solo-start-art svg {
+    animation: solo-invite 0.65s ease-in-out 2;
+  }
+  @keyframes solo-invite {
+    50% {
+      transform: rotate(-12deg) translateY(-3px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body button.solo-start,
+  .solo-sheet * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A new situation and its equivalent model are seen together only on request
+   or after checking. Keep their left/right order stable across attempts. */
+.solo-finish button.pair-start {
+  width: 100%;
+  gap: 5px;
+  font-size: 1.08rem;
+}
+.pair-start svg:nth-child(3) {
+  margin-right: 4px;
+}
+.pair-stage {
+  position: relative;
+  width: min(100%, 316px);
+}
+.pair-stage .solo-art {
+  width: 100%;
+  max-width: none;
+}
+body .pair-stage button.pair-seat {
+  position: absolute;
+  translate: -50% -50%;
+  width: 23%;
+  min-width: 44px;
+  height: 32%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+.pair-picture[data-topic="menghitung"][data-compact="false"] {
+  padding-inline: 0;
+}
+.pair-picture[data-topic="menghitung"] .pair-stage {
+  min-height: 134px;
+  display: grid;
+  align-items: center;
+}
+.pair-picture[data-topic="menghitung"][data-compact="true"] .pair-stage {
+  min-height: 0;
+}
+.pair-picture[data-topic="menghitung"][data-compact="false"] .solo-art {
+  height: 100%;
+  min-height: 134px;
+}
+.solo-context[data-compact="true"] .pair-picture .pair-stage {
+  width: min(100%, 194px);
+}
+.solo-page[data-format="pair"] .solo-heading {
+  font-size: clamp(1.18rem, 6.2cqi, 1.55rem);
+}
+.solo-page[data-format="pair"] .solo-method .pair-model {
+  max-width: 211px;
+  display: block;
+}
+.solo-page[data-format="pair"] .solo-review,
+.pair-review {
+  gap: 10px;
+}
+.pair-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pair-link {
+  padding: 5px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27px minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  border: 2px solid #297144;
+  background: #e4f9e7;
+  color: #115e32;
+  border-radius: 15px;
+  width: 100%;
+  min-width: 0;
+}
+.pair-link[data-match="no"] {
+  background: #fff2d9;
+  border: 2px dashed #a26014;
+  color: #874600;
+}
+.pair-link[data-match="wait"] {
+  background: #eaf6ff;
+  border-color: #235f95;
+  color: #123e60;
+}
+.pair-link > strong,
+.pair-link > b {
+  font: 900 24px/1 var(--font-display);
+}
+.pair-link > .pair-picture,
+.pair-link > .pair-model {
+  padding: 2px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  background: white;
+  border-radius: 9px;
+}
+.pair-review .visual-review[data-retry] {
+  margin: 0;
+}
+.pair-saved {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #e4f9e7;
+  color: #115e32;
+  border: 2px solid #297144;
+  padding: 5px 15px;
+  justify-self: center;
+  border-radius: 12px;
+  font-size: 1.2rem;
+}
+@media (max-height: 650px) {
+  .solo-page[data-format="pair"] .solo-method .pair-model {
+    max-width: 159px;
+  }
+  .solo-page[data-format="pair"] .solo-context[data-compact="true"] .pair-stage {
+    max-width: 145px;
+  }
+  .solo-page[data-format="pair"] .solo-actions button {
+    padding-inline: 8px;
+    font-size: 1rem;
+    gap: 4px;
+  }
+  .solo-page[data-format="pair"] .solo-choices {
+    gap: 6px;
+  }
+  .solo-page .solo-finish {
+    gap: 9px;
+  }
+  .solo-page .solo-finish button {
+    min-height: 46px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pair-link[data-match="yes"] > .pair-model,
+  .pair-mark {
+    animation: pair-appear 0.32s ease-out both;
+  }
+  .pair-direction {
+    animation: pair-appear 0.32s ease-out both;
+  }
+  @keyframes pair-appear {
+    from {
+      opacity: 0.25;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* A closer look does not identify a model or spend a hint. */
+.solo-context[data-compact="true"] .pair-picture[data-zoom] {
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 2px;
+  padding-inline: 3px;
+  align-items: center;
+}
+body .solo-sheet button.pair-zoom {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 3px;
+  background: white;
+  color: #104c74;
+  border: 2px solid #6690b0;
+  box-shadow: none;
+  border-radius: 12px;
+}
+.solo-context:has(.pair-picture[data-zoom="true"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.solo-page[data-format="pair"] .solo-context .pair-picture[data-zoom="true"] .pair-stage,
+.solo-page[data-format="pair"] .solo-context .pair-picture[data-zoom="true"] .solo-art {
+  max-width: none;
+  width: 100%;
+}
+.solo-page[data-format="pair"] .solo-heading:has(.guide-icon) {
+  text-wrap: balance;
+}
+.solo-page[data-format="pair"] .solo-header {
+  padding-block: 6px;
+}
+.pair-link .pair-quantity {
+  margin: 2px 0;
+  font-size: clamp(15px, 4.8cqi, 19px);
+  line-height: 1.2;
+  color: #123e60;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 650px) {
+  .solo-page[data-format="pair"] .step-coach[data-field="method"] {
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pair-picture[data-compact="false"] [data-trip] .pair-direction {
+    animation: travel-in 0.58s ease-out 2;
+  }
+  [data-trip="off"] .pair-direction {
+    --start: -12px;
+  }
+  [data-trip="on"] .pair-direction {
+    --start: 12px;
+  }
+  @keyframes travel-in {
+    from {
+      transform: translateX(var(--start));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}

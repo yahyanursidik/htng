@@ -1,0 +1,251 @@
+/* The drawing and its calculation form one replay target. */
+body button.visual-review.why-card.quiet,
+body button.visual-review.why-card.quiet:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: min(100%, 390px);
+  max-width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  padding: 0;
+  margin: 12px auto;
+  background: #fff;
+  border: 2px solid #298253;
+  border-bottom-width: 4px;
+  border-radius: 18px;
+  color: #123e60;
+  font: 900 1.4rem/1.22 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+}
+body button.visual-review.why-card.quiet:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+body .visual-review.why-card > span[data-ok="true"] {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  min-height: 0;
+  padding: 9px;
+  border-radius: 16px 16px 0 0;
+}
+body .visual-review.why-card .why-picture.method-still > svg:not(.guide-icon) {
+  display: block;
+  width: min(100%, 306px);
+  height: auto;
+  margin: auto;
+}
+body .visual-review.why-card .why-picture.method-still > svg.apple-model {
+  width: 100%;
+}
+body .visual-review.why-card > span.why-equation[data-ok="true"] {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  background: #e5f8ec;
+  border-top: 1px solid #93d4ae;
+  border-radius: 0 0 15px 15px;
+  padding: 7px;
+}
+.why-card .why-control {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #e5f5ff;
+  color: #075585;
+  border: 2px solid #116191;
+  border-bottom-width: 4px;
+}
+.why-card:hover .why-control {
+  background: #bceaff;
+}
+:is(.why-card, .step-coach)[data-preview] .why-control {
+  background: #ffdb7b;
+  color: #613c03;
+  border-color: #96620e;
+  padding-bottom: 4px;
+}
+.why-card .why-control i {
+  position: absolute;
+  height: 3px;
+  max-width: 65%;
+  bottom: 6px;
+  border-radius: 5px;
+  background: currentColor;
+}
+.why-card .why-math {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  font-size: clamp(1rem, 8cqi, 1.6rem);
+  text-wrap: balance;
+}
+.why-card .why-math[data-long="true"] {
+  font-size: clamp(1rem, 6cqi, 1.35rem);
+}
+.why-card .why-math strong {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 7px;
+  border-radius: 10px;
+  min-width: 1.5em;
+  background: #ffdc78;
+  color: #543402;
+  font: inherit;
+}
+.why-card .why-math strong[data-complete="true"] {
+  background: #136434;
+  color: white;
+}
+.why-card .why-math strong svg {
+  flex: none;
+}
+:is(.why-card .why-picture, .step-coach .step-sketch) .solution-shape {
+  display: block;
+  width: min(100%, 168px);
+  margin: 0;
+}
+:is(.why-card, .step-coach) .solution-count {
+  display: grid;
+  width: 100%;
+  align-items: start;
+  gap: 2px;
+  margin: 0;
+  padding: 2px 0;
+  min-height: 69px;
+}
+:is(.why-card, .step-coach) .solution-count > span {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  place-content: start center;
+  width: 100%;
+  min-width: 0;
+  padding: 3px 0;
+  gap: 3px;
+  border-radius: 8px;
+  font-size: clamp(14px, 6cqi, 21px);
+}
+:is(.why-card, .step-coach) .solution-count svg,
+:is(.why-card, .step-coach) .solution-count i {
+  width: min(100%, 46px);
+  display: block;
+  height: auto;
+  aspect-ratio: 1;
+}
+:is(.why-card, .step-coach) .solution-count [data-divide="true"]:before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  inset-block: 3px;
+  border-left: 2px dashed #2876aa;
+}
+:is(.why-card, .step-coach) .solution-count .solution-pair {
+  background: #e5f1fc;
+  outline: 1px dashed #186199;
+}
+:is(.why-card, .step-coach) .solution-count [data-lit="true"] {
+  background: #fff2c8;
+}
+:is(.why-card, .step-coach) .solution-count [data-current="true"] {
+  background: #d5f5dc;
+}
+:is(.why-card, .step-coach) .solution-count b {
+  display: block;
+  line-height: 1.35;
+  font-weight: 900;
+  min-width: 1.3em;
+}
+:is(.why-card, .step-coach) b.last-count {
+  background: #176530;
+  border-radius: 50%;
+  color: white;
+}
+:is(.why-card, .step-coach) .solution-taken svg {
+  opacity: 0.45;
+}
+:is(.why-card, .step-coach) .solution-taken:after {
+  content: "";
+  position: absolute;
+  background: #932e1b;
+  height: 3px;
+  width: 96%;
+  top: 50%;
+  transform: rotate(-50deg);
+  border-radius: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .why-card .why-math strong[data-complete="true"],
+  :is(.why-card, .step-coach)[data-preview] .solution-count b,
+  :is(.why-card, .step-coach)[data-preview] [data-part]:last-child,
+  :is(.why-card, .step-coach)[data-preview] [data-rod],
+  :is(.why-card, .step-coach)[data-preview] [data-unit] {
+    animation: why-result 0.32s ease-out both;
+  }
+  :is(.why-card, .step-coach)[data-preview] [data-set],
+  :is(.why-card, .step-coach)[data-preview] [data-painted] rect {
+    transition:
+      opacity 0.24s,
+      fill 0.24s;
+  }
+  @keyframes why-result {
+    from {
+      opacity: 0.4;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-card *,
+  .why-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.game-board[data-confirmed="true"]
+  :is(
+    .cpa-bin,
+    .cpa-cell--selected,
+    .layer-work,
+    .cpa-picture:not(:has(.cpa-bins, .cpa-strip, .layer-work))
+  ) {
+  outline: 3px solid #227744;
+  outline-offset: 1px;
+  background: #e6f9e8;
+  color: #174929;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game-board[data-confirmed="true"] :is(.cpa-bin, .cpa-cell--selected, .layer-work) {
+    animation: why-result 0.36s ease-out;
+  }
+}
+:is(.why-card, .step-coach) [data-state="before"] .placed-counter {
+  transform: scale(var(--scale));
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.why-card, .step-coach) .placed-counter {
+    transition: transform 0.31s ease-in-out;
+  }
+}
+.visual-example .example-actions [data-ready="true"] {
+  flex: 1;
+  justify-content: center;
+}

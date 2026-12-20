@@ -1,0 +1,249 @@
+/* Use the same paper and primary action as the preceding independent round. */
+.solo-finish .tale-start {
+  width: 100%;
+  font-size: 1.12rem;
+  padding-inline: 8px;
+}
+.open-page[data-format="story"] .solo-heading {
+  font-size: clamp(1.12rem, 5.8cqi, 1.42rem);
+  text-wrap: balance;
+  margin: 0;
+}
+.open-page[data-format="story"] .open-round[data-stage="work"] .solo-heading {
+  justify-content: space-between;
+}
+.open-page button.tale-replay,
+.open-page button.tale-prev {
+  min-width: 44px;
+  min-height: 44px;
+  flex: none;
+  padding: 4px;
+  box-shadow: none;
+  color: #14517b;
+  border: 2px solid #6b91af;
+  border-radius: 14px;
+}
+.tale-pages,
+.story-picture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  justify-items: center;
+}
+.tale-pages {
+  gap: 16px;
+}
+.tale-pages .story-picture {
+  width: 100%;
+  background: #fff6dc;
+  padding: 5px 5px 11px;
+  border: 2px solid #123e60;
+  border-radius: 22px;
+  box-shadow: 0 4px #f0cd72;
+}
+.tale-pages .pair-stage,
+.story-picture .pair-stage {
+  max-width: 100%;
+  width: 100%;
+}
+.tale-pages .pair-stage {
+  overflow: hidden;
+  border: 1.75px solid #184565;
+  background: #e7f5ff;
+  border-radius: 16px;
+}
+.tale-pages .solo-art {
+  height: auto;
+  width: 100%;
+  display: block;
+}
+.tale-caption,
+.tale-question,
+.tale-ending {
+  font-weight: 900;
+  color: #123e60;
+  margin: 0;
+  text-wrap: balance;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+.tale-caption {
+  font-size: clamp(1.08rem, 5.8cqi, 1.33rem);
+  padding-inline: 5px;
+}
+.tale-steps,
+.tale-turn,
+.tale-object,
+.tale-question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.tale-steps {
+  gap: 6px;
+  color: #205378;
+}
+.tale-steps span {
+  display: block;
+  border: 2px solid #1e527b;
+  border-radius: 50%;
+  background: white;
+  width: 13px;
+  height: 13px;
+}
+.tale-steps span[data-on="true"] {
+  background: #ffce4d;
+  box-shadow: 0 0 0 3px #ffe7a4;
+}
+.tale-steps i {
+  height: 2px;
+  width: 22px;
+  background: #7ba9c6;
+}
+.tale-turn {
+  width: 100%;
+  gap: 12px;
+}
+.open-page .tale-turn button {
+  min-height: 54px;
+}
+.tale-forward {
+  flex: 1;
+  max-width: 300px;
+}
+.tale-turn .tale-prev {
+  width: 54px;
+}
+.open-page .story-picture .solo-art {
+  display: block;
+  height: auto;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.tale-object {
+  flex: none;
+  gap: 3px;
+  border: 1.8px solid #184364;
+  padding-inline: 5px;
+  background: #fff2c9;
+  border-radius: 12px;
+  font-size: 1.2rem;
+}
+.tale-question {
+  font-size: clamp(1rem, 4.85cqi, 1.2rem);
+  width: 100%;
+  min-width: 0;
+  line-height: 1.14;
+}
+.tale-question span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.open-page .story-picture[data-compact="true"] {
+  width: 100%;
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+}
+.open-page .story-picture[data-compact="true"] .pair-stage {
+  max-width: 147px;
+}
+.open-page .story-picture[data-compact="true"] .solo-art {
+  border-radius: 6px;
+}
+.open-page .story-picture[data-topic="menghitung"] .ink-dot circle:first-child {
+  fill: #ffce50;
+}
+.open-page .open-example-paper .story-picture {
+  padding: 10px;
+  gap: 8px;
+}
+.open-page .open-trace .tale-ending {
+  font-size: 1rem;
+  padding: 0;
+  text-align: center;
+}
+.open-page[data-format="story"] .open-record-value {
+  font-size: clamp(0.98rem, 4.8cqi, 1.2rem);
+}
+@media (max-height: 690px) {
+  .open-page[data-format="story"] .open-round,
+  .open-page[data-format="story"] .open-form {
+    gap: 6px;
+  }
+  .open-page[data-format="story"] .open-picture .pair-stage {
+    max-width: 248px;
+  }
+  .open-page[data-format="story"] .open-picture .pair-picture {
+    padding-block: 4px 2px;
+  }
+  .open-page .tale-question {
+    font-size: 1rem;
+  }
+  .open-page .open-example-paper .story-picture {
+    padding: 4px;
+  }
+  .open-page .story-picture[data-compact="true"] .pair-stage {
+    max-width: 118px;
+  }
+  .open-page[data-round="summary"] .solo-finish {
+    gap: 6px;
+    margin: 0;
+  }
+  .open-page[data-round="summary"] .solo-finish button {
+    min-height: 44px;
+  }
+  .open-page[data-round="summary"] .open-summary {
+    gap: 4px;
+  }
+  .open-page[data-round="summary"] .open-record {
+    padding-block: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tale-pages .story-picture {
+    animation: tale-in 0.35s ease-out both;
+  }
+  .tale-pages .tale-left {
+    animation: tale-float 0.85s ease-in-out 2 alternate;
+  }
+  .tale-pages .tale-right {
+    animation: tale-float 0.85s ease-in-out 2 alternate-reverse;
+  }
+  .tale-pages .tale-bob {
+    animation: tale-bob 1.2s ease-in-out 2;
+  }
+  .tale-forward .guide-icon {
+    animation: tale-float 0.65s ease-in-out 2 alternate;
+  }
+  @keyframes tale-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes tale-float {
+    from {
+      transform: translateX(4px);
+    }
+    to {
+      transform: translateX(-4px);
+    }
+  }
+  @keyframes tale-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+}

@@ -1,8 +1,11 @@
 ---
+import GuideButton from "../components/guide/GuideButton";
+import LessonArt from "../components/guide/LessonArt";
 import AppLayout from '../layouts/AppLayout.astro';
-import ColumnDiagram from '../components/learning/ColumnDiagram';
+import Icon from "../components/guide/Icon";
+import ColumnSolution from "../components/learning/ColumnSolution";
 import {calculateColumn,type ColumnCalculation} from '../learning/calculator/column-engine';
-import type {Operation} from '../learning/calculator/engine';
+import {operations,type Operation} from '../learning/calculator/engine';
 import '../styles/calculator.css';
 const guides:{id:Operation;title:string;first:string;second:string;idea:string;procedure:string[];mistake:string;lesson:string}[]=[
   {id:'add',title:'Penjumlahan bersusun',first:'368',second:'257',idea:'Gabungkan nilai pada tempat yang sama. Sepuluh kelompok pada satu tempat dapat ditukar menjadi satu kelompok di tempat berikutnya.',procedure:['Sejajarkan satuan, puluhan, dan ratusan.','Mulai dari kanan: satuan dahulu, lalu puluhan, lalu ratusan.','Jika jumlah kolom mencapai 10, tulis digit satuannya dan teruskan kelompok puluhan ke kolom kiri. Angka yang “disimpan” memiliki nilai tempat.','Periksa hasil dengan mengurangi kembali salah satu bilangan.'],mistake:'Jangan menulis 15 dalam satu kolom hasil. 15 satuan adalah 1 puluhan dan 5 satuan, bukan dua digit satuan.',lesson:'tambah-puluhan'},
@@ -14,11 +17,26 @@ const solved=guides.map(g=>{const response=calculateColumn(g.first,g.id,g.second
 ---
 <AppLayout title="Panduan hitung bersusun" description="Pahami tambah, kurang, kali, dan bagi bersusun melalui nilai tempat, pertukaran, hasil bagian, dan sisa; coba kalkulator langkah demi langkah." learning={true}>
   <article class="column-guide">
-    <header class="page-heading"><a class="back-link" href="/kalkulator">← Kalkulator</a><h1>Hitung bersusun, pahami tiap langkah.</h1><p>Bersusun membantu menata digit menurut nilai tempat. Mulai setelah memahami satuan, puluhan, dan pertukaran; tidak harus menjadi cara pertama untuk setiap soal.</p></header>
-    <p>Siapkan kartu digit dan ikatan sedotan berisi sepuluh bersama pendamping. Peragakan pertukaran: 10 satuan = 1 puluhan, 10 puluhan = 1 ratusan. Diagram di bawah adalah simbol dari hubungan itu.</p>
-    <p><a class="column-guide-link" href="/belajar/nilai-tempat">Nilai tempat dahulu →</a></p>
-    <nav aria-label="Pilih operasi bersusun">{solved.map(g=><a href={`#${g.id}`}>{g.id==='add'?'Tambah':g.id==='subtract'?'Kurang':g.id==='multiply'?'Kali':'Bagi'}</a>)}</nav>
-    {solved.map(g=><section id={g.id}><h2>{g.title}</h2><p>{g.idea}</p><h3>Tata cara</h3><ol>{g.procedure.map(p=><li>{p}</li>)}</ol><h3>Contoh yang diselesaikan</h3><ColumnDiagram column={g.column} step={g.column.steps.at(-1)!}/><p class="column-step-equation">{g.column.steps.at(-1)!.equation}</p><details><summary>Lihat penjelasan setiap langkah</summary><ol class="calculator__steps">{g.column.steps.map(step=><li><h4>{step.title}</h4><p class="column-step-equation">{step.equation}</p><p>{step.explanation}</p></li>)}</ol></details><p><strong>Perhatikan:</strong> {g.mistake}</p><p><strong>Periksa:</strong> {g.column.check}</p><p><a class="column-guide-link" href="/kalkulator?cara=bersusun">Coba bersusun →</a></p><p><a class="column-guide-link" href={`/belajar/${g.lesson}`}>Latih konsep dahulu →</a></p></section>)}
+    <header class="page-heading">
+      <a class="back-link" href="/kalkulator"><Icon name="back"/>Kalkulator</a>
+      <div class="section-title"><LessonArt topic="nilai-tempat"/><h1>Hitung bersusun</h1></div>
+      <p>Pilih tanda. Ikuti panah satu per satu.</p>
+      <GuideButton client:load autoRead={false} text="Pilih tanda. Ketuk panah untuk satu langkah, atau segitiga untuk memutar."/>
+    </header>
+    <nav aria-label="Pilih operasi bersusun">{solved.map(g=><a href={`#${g.id}`}>
+      <b aria-hidden="true">{operations[g.id].symbol}</b>{operations[g.id].label.split(" ")[0]}
+    </a>)}</nav>
+    {solved.map(g=><section id={g.id}>
+      <h2>{g.title}</h2>
+      <ColumnSolution client:load guidePage column={g.column}/>
+      <div class="actions"><a class="button" href="/kalkulator?cara=bersusun"><Icon name="calculator"/>Coba bersusun →</a>
+        <a class="column-guide-link" href={`/belajar/${g.lesson}`}><Icon name="book"/>Latih konsep dahulu →</a></div>
+      <details><summary><Icon name="book"/>Lihat penjelasan setiap langkah</summary>
+        <p>{g.idea}</p><ol>{g.procedure.map(p=><li>{p}</li>)}</ol>
+        <ol class="calculator__steps">{g.column.steps.map(step=><li><h4>{step.title}</h4><p class="column-step-equation">{step.equation}</p><p>{step.explanation}</p></li>)}</ol>
+        <p><strong>Perhatikan</strong> {g.mistake}</p><p><strong>Periksa</strong> {g.column.check}</p>
+      </details>
+    </section>)}
     <section><h2>Pilih cara yang masuk akal.</h2><p>Untuk 40 + 30, cara mental bisa lebih singkat daripada bersusun. Coba hitung dahulu, perkirakan besar hasilnya, lalu gunakan kalkulator untuk memeriksa dan menceritakan ulang langkahnya.</p><p>Kalkulator bersusun awal memakai bilangan bulat 0–9999; pengali sampai 999 dan pembagi sampai 99. Pengurangan memakai bilangan awal yang tidak lebih kecil. Desimal, negatif, dan hasil pembagian penuh tersedia di Cara biasa. Membaca penyelesaian tidak dicatat sebagai penguasaan.</p></section>
   </article>
 </AppLayout>

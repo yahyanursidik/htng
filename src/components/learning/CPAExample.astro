@@ -1,5 +1,7 @@
 ---
+import Icon from "../guide/Icon";
 import CPAWorkedPicture from "./CPAWorkedPicture";
+import Listen from "../guide/Listen";
 import {generateQuestion} from "../../learning/curriculum/engine";
 import {getLesson} from "../../learning/curriculum/catalog";
 import {games} from "../../learning/cpa/engine";
@@ -38,4 +40,30 @@ const materials:Record<string,string>={
   median:"Lima kartu berisi nilai pada contoh. Urutkan dari kecil ke besar sebelum memilih kartu tengah.",
 };
 ---
-<details class="concept-note cpa-example"><summary>Contoh CPA: benda → gambar → simbol</summary><p>Contoh terbimbing berikut berbeda dari soal latihan. Boleh kembali ke representasi yang membantu.</p><h3>Contoh yang diperagakan</h3><p>{q.prompt}</p><h3>C — Benda nyata</h3><p>{materials[lessonId]}</p><p class="muted">Gunakan angka pada contoh di atas dan benda aman bersama pendamping. Kegiatan nyata tidak dinilai oleh aplikasi.</p><h3>P — Gambar</h3><CPAWorkedPicture question={q} client:visible/><p>Hubungkan setiap kelompok atau unit pada gambar dengan benda yang sama. Gambar di layar adalah representasi digital, bukan benda nyata.</p><h3>A — Simbol dan alasan</h3><p>{q.explanation}</p><p>{q.reasons[q.correctReason]}</p><h3>Coba konteks lain tanpa layar</h3><p>{lesson.offline}</p><div class="actions">{game&&<a class="button button--quiet" href={`/cpa/${game.id}`}>Mainkan konsep ini</a>}<a href="/cpa">Jelajahi CPA</a><a href="/contoh">Contoh benda sehari-hari</a></div></details>
+<details class="concept-note cpa-example">
+  <summary><Icon name="picture"/>Contoh langkah demi langkah</summary>
+  <div id="contoh-cpa" tabindex="-1">
+    <h2>Contoh lain</h2>
+    <p class="worked-task">{q.prompt}</p>
+    <Listen guidedOnly client:visible text={q.prompt} label="Dengar contoh"/>
+    <div class="worked-desk"><div><h3>1. Coba dengan benda</h3>
+    <p>Siapkan benda yang aman bersama pendamping.</p>
+    <p>{materials[lessonId]}</p>
+    <Listen guidedOnly client:visible text={"Siapkan benda yang aman bersama pendamping. "+materials[lessonId]} label="Dengar caranya"/>
+    <h3>2. Cocokkan dengan gambar</h3>
+    <CPAWorkedPicture question={q} client:visible/>
+    </div><div><h3>3. Lihat angka dan alasannya</h3>
+    <p>{q.explanation}</p>
+    <p>{q.reasons[q.correctReason]}</p>
+    <Listen guidedOnly client:visible text={q.explanation+" "+q.reasons[q.correctReason]} label="Dengar penjelasan"/>
+    <h3>Coba di rumah</h3>
+    <p>{lesson.offline}</p>
+    <Listen guidedOnly client:visible text={lesson.offline} label="Dengar kegiatan"/>
+    </div></div>
+    <div class="actions">
+      {game&&<a class="button button--quiet" href={`/cpa/${game.id}`}><Icon name="play"/>Coba bermain</a>}
+      <a href="/contoh"><Icon name="picture"/>Contoh lain</a>
+      <a href="#soal"><Icon name="back"/>Kembali ke soal</a>
+    </div>
+  </div>
+</details>

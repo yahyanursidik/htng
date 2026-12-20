@@ -1,0 +1,193 @@
+/* Keep the radio + picture as one large target. The separate triangle never chooses an answer. */
+:is(.reason-options, .activity-page) .reason-read.method-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+:is(.reason-options, .activity-page) .reason-read.method-row label {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  margin: 0;
+  min-width: 0;
+  min-height: 64px;
+  gap: 0.25rem 6px;
+  padding: 8px;
+  border: 2px solid #779ab7;
+  border-radius: var(--radius-control, 12px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+:is(.reason-options, .activity-page) .reason-read.method-row label:has(:checked) {
+  background: #e7f6ff;
+  border-color: #0b6198;
+  box-shadow: none;
+}
+:is(.reason-options, .activity-page) .reason-read.method-row label input {
+  grid-row: 1 / 3;
+  position: static;
+  opacity: 1;
+  margin: 0;
+  height: 20px;
+  width: 20px;
+  accent-color: #09649e;
+}
+.reason-read.method-row label > span:last-child {
+  min-width: 0;
+  color: #21405c;
+  text-align: left;
+}
+:is(.reason-options, .activity-page) .reason-read.method-row label :is(.reason-drawing, .method-picture) {
+  width: min(100%, 234px);
+  max-width: 100%;
+  display: block;
+  height: auto;
+  justify-self: center;
+  margin: 0;
+}
+.method-row .method-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+}
+.method-row .method-controls button.method-play {
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: #0b598b;
+  background: #ecf8ff;
+  border: 2px solid #246e9e;
+  border-bottom-width: 4px;
+  border-radius: 50%;
+  padding: 0;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+}
+.method-row .method-controls button.method-play:hover {
+  background: #d4efff;
+}
+.method-row .method-controls button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.method-row[data-preview] .method-controls .method-play {
+  background: #ffdf8a;
+  color: #523404;
+  border-color: #94600e;
+}
+.method-row[data-preview] label {
+  outline: 3px solid #df960f;
+  outline-offset: 1px;
+}
+.method-row .method-progress {
+  height: 3px;
+  position: absolute;
+  bottom: 6px;
+  left: 11px;
+  right: 11px;
+  background: #fff;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.method-row .method-progress i {
+  display: block;
+  height: 100%;
+  background: #633c0c;
+}
+.method-row .listen-small:has(small) {
+  width: 48px;
+}
+.method-row .listen-small small {
+  overflow-wrap: anywhere;
+}
+.method-row .method-controls:has(small) {
+  align-self: end;
+}
+@container (min-width: 485px) {
+  :is(.reason-options, .activity-page) .reason-read.method-row label:has(.reason-drawing) {
+    grid-template-columns: 20px minmax(200px, 45%) minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 10px;
+  }
+  :is(.reason-options, .activity-page) .reason-read.method-row label:has(.reason-drawing) input {
+    grid-row: auto;
+  }
+}
+@container (max-width:310px) {
+  :is(.reason-options, .activity-page) .reason-read.method-row label:has(.reason-drawing) {
+    padding: 6px 5px;
+    column-gap: 4px;
+  }
+  .method-row label > span:last-child {
+    grid-column: 1/-1;
+  }
+  :is(.reason-options, .activity-page) .reason-read.method-row label input {
+    grid-row: 1;
+  }
+}
+.reason-drawing {
+  overflow: visible;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+:is(.method-row, .repair-art, .method-still) [data-state="before"]:is([data-effect="show"], [data-effect="trace"]) {
+  opacity: 0;
+}
+:is(.method-row, .repair-art, .method-still) [data-state="before"][data-effect="move"] {
+  transform: translate(var(--start-x), var(--start-y));
+}
+:is(.method-row, .repair-art, .method-still) [data-effect="until"]:not([data-state="before"]) {
+  opacity: 0;
+}
+:is(.method-row, .repair-art, .method-still) [data-effect="fade"]:not([data-state="before"]) {
+  opacity: 0.22;
+}
+:is(.method-row, .repair-art, .method-still) [data-effect="point"][data-state="before"] {
+  opacity: 0.28;
+}
+:is(.method-row, .repair-art, .method-still) [data-effect="point"][data-state="after"] {
+  opacity: 0.68;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.method-row, .repair-art, .method-still) [data-state="now"][data-effect="move"] {
+    transition: transform 0.31s ease-in-out;
+  }
+  :is(.method-row, .repair-art, .method-still) [data-state="now"][data-effect="fade"] {
+    transition: opacity 0.26s ease-out;
+  }
+  :is(.method-row, .repair-art, .method-still) [data-state="now"]:is([data-effect="show"], [data-effect="point"]) {
+    animation: method-appear 0.27s ease-out;
+  }
+  :is(.method-row, .repair-art, .method-still) [data-state="now"][data-effect="trace"] path {
+    stroke-dasharray: 1;
+    animation: method-trace 0.46s ease-out;
+  }
+  @keyframes method-appear {
+    from {
+      opacity: 0.05;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes method-trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

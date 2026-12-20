@@ -1,22 +1,79 @@
 ---
+import GuideButton from "../../components/guide/GuideButton";
+import LessonArt from "../../components/guide/LessonArt";
 import AppLayout from "../../layouts/AppLayout.astro";
 import LessonPractice from "../../components/learning/LessonPractice";
 import CPAExample from "../../components/learning/CPAExample.astro";
+import Icon from "../../components/guide/Icon";
+import {tableForLesson} from "../../learning/tables/engine";
+import GradeArt from "../../components/guide/GradeArt.astro";
+import Listen from "../../components/guide/Listen";
 import "../../styles/cpa.css";
 import {lessons,gradeDescriptions} from "../../learning/curriculum/catalog";
 export function getStaticPaths(){return [...[1,2,3,4,5,6].map(grade=>({params:{slug:`kelas-${grade}`},props:{grade}})),...lessons.map(lesson=>({params:{slug:lesson.id},props:{lesson}}))];}
+const preview:Record<string,string>={
+  "menghitung":"Ketuk tiap apel satu kali.",
+  "menjumlah":"Gabungkan apel merah dan kuning.",
+  "mengurangi":"Hitung apel yang tersisa.",
+  "membandingkan":"Pasangkan apel. Mana yang tersisa?",
+  "bangun":"Ikuti tepi bangun dari satu sudut.",
+  "nilai-tempat":"Buka satu puluhan. Ada berapa satuan?",
+  "tambah-puluhan":"Gabungkan satuan sampai menjadi puluhan.",
+  "kurang-puluhan":"Tukar satu puluhan jika satuan kurang.",
+  "waktu":"Majukan jarum jam satu langkah demi satu langkah.",
+  "panjang":"Susun satuan dari ujung ke ujung.",
+  "perkalian":"Isi tiap baris sama banyak.",
+  "pembagian":"Bagikan benda satu per satu.",
+  "pecahan":"Hitung bagian yang diwarnai.",
+  "keliling":"Telusuri empat sisi. Berapa panjang seluruh tepinya?",
+  "diagram":"Pasangkan kotak. Lihat bagian yang lebih panjang.",
+  "pecahan-senilai":"Bagi lagi pitanya. Apa yang tetap sama?",
+  "luas":"Isi lantai dengan ubin.",
+  "sudut":"Putar jarum seperempat lingkaran.",
+  "faktor":"Bagikan sampai habis. Berapa isi tiap baris?",
+  "satuan":"Ukur tiap meter dalam sentimeter.",
+  "desimal":"Baca bagian pita dalam bentuk desimal.",
+  "tambah-pecahan":"Gabungkan warna pada satu pita.",
+  "volume":"Tumpuk lapisan kubus satu per satu.",
+  "persen":"Cari bagian berwarna dari 100 kotak.",
+  "rata-rata":"Pindahkan benda sampai sama banyak.",
+  "perbandingan":"Tambah satu resep. Berapa sendok lagi?",
+  "diskon":"Coret bagian harga yang dipotong.",
+  "bilangan-negatif":"Mundur di garis bilangan sampai melewati nol.",
+  "urutan-operasi":"Hitung dalam kurung lebih dulu.",
+  "median":"Urutkan kartu. Angka mana di tengah?",
+};
 const {grade,lesson}=Astro.props;
+const table=lesson&&tableForLesson(lesson.id);
 const prerequisites=lesson?lessons.find(l=>l.id===lesson.prerequisite):null;
 ---
 <AppLayout title={lesson?lesson.title:`Kelas ${grade}`} learning={!!lesson}>
 {grade?<>
-  <a class="back-link" href="/belajar">← Semua kelas</a>
-  <header class="page-heading"><h1>Matematika kelas {grade}</h1><p>{gradeDescriptions[grade-1]}. Pilih materi; urutan berikut dimulai dari fondasi menuju penerapannya.</p><a href={`/cpa#kelas-${grade}`}>Permainan CPA kelas {grade}</a></header>
-  <ol class="lesson-list">{lessons.filter(l=>l.grade===grade).map(l=><li><div><p class="muted">{l.domain}</p><h2>{l.title}</h2><p>{l.objective}</p></div><a class="button button--quiet" href={`/belajar/${l.id}`}>Mulai belajar</a></li>)}</ol><p>Ini kumpulan aktivitas inti, bukan seluruh silabus SD atau pengganti pembelajaran bersama guru.</p>
+  <a class="back-link" href="/belajar"><Icon name="back"/>Semua kelas</a>
+  <header class="class-banner" data-grade={grade}>
+    <GradeArt grade={grade}/><div><h1>Matematika kelas {grade}</h1><p>{gradeDescriptions[grade-1]}</p></div>
+    <GuideButton client:load autoRead={false} text={`Kelas ${grade}. Pilih gambar pelajaran.`}/>
+    <a href={`/cpa#kelas-${grade}`}><Icon name="play"/>Bermain</a>
+  </header>
+  <ol class="grade-lessons">{lessons.filter(l=>l.grade===grade).map((l,i)=>
+    <li class="tap-row">
+      <LessonArt topic={l.id}/>
+      <div class="lesson-caption"><h2 id={l.id}><span class="lesson-step">{i+1}.</span> {l.title}</h2><p>{preview[l.id]}</p></div>
+      <Listen guidedOnly compact client:load label={`Dengar materi ${i+1}`} text={l.title+". "+preview[l.id]}/>
+      <a class:list={["button",{"button--quiet":i!==0}]} aria-describedby={l.id} href={`/belajar/${l.id}`}>Mulai belajar <Icon name="next" size={19}/></a>
+    </li>)}</ol>
 </>:lesson&&<>
-  <a class="back-link" href={`/belajar/kelas-${lesson.grade}`}>← Kelas {lesson.grade}</a><header class="lesson-heading"><h1>{lesson.title}</h1><p>{lesson.objective}</p></header>
-  <details class="concept-note"><summary>Baca konsep sebelum mencoba</summary><p>{lesson.concept}</p>{prerequisites&&<p>Fondasi sebelumnya: <a href={`/belajar/${prerequisites.id}`}>{prerequisites.title}</a>.</p>}</details>
-  <section id="contoh-cpa"><CPAExample lessonId={lesson.id}/></section>
+  <div class="lesson-links">
+    <a class="back-link" href={`/belajar/kelas-${lesson.grade}`}><Icon name="back"/>Kelas {lesson.grade}</a>
+    <a class="back-link" href="#contoh-cpa"><Icon name="book" size={20}/>Lihat contoh</a>
+  </div>
+  <header class="lesson-heading"><h1>{lesson.title}</h1></header>
   <LessonPractice lessonId={lesson.id} client:load/>
+  {table&&<a class="more-link" href={table.path}><Icon name="table"/>Tabel {table.name.toLowerCase()}</a>}
+  <CPAExample lessonId={lesson.id}/>
+  <details class="concept-note"><summary><Icon name="hint"/>Kenali caranya</summary><p>{lesson.concept}</p>
+    <Listen guidedOnly client:visible text={lesson.concept}/>
+    {prerequisites&&<p>Coba dulu <a href={`/belajar/${prerequisites.id}`} class="back-link"><Icon name="back"/>{prerequisites.title}</a>.</p>}
+  </details>
 </>}
 </AppLayout>

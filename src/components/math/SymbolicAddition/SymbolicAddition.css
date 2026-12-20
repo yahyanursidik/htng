@@ -7,6 +7,7 @@
 
 .symbolic-addition-activity {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-xl);
   min-width: 0;
 }
@@ -39,7 +40,7 @@
   gap: clamp(var(--space-xs), 3vw, var(--space-lg));
   padding-block: var(--space-lg);
   font-family: var(--font-display);
-  font-size: clamp(var(--text-xl), 9vw, 4.5rem);
+  font-size: min(10vw, clamp(var(--text-xl), 9vw, 4.5rem));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -97,16 +98,17 @@
   font-weight: 700;
 }
 
-.symbolic-addition__bridge-track {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 6.25rem;
-  height: var(--rule-frame);
-  background: var(--color-frame);
+.symbolic-addition__bridge-scale {
+  position: relative;
+  container-type: inline-size;
 }
-
-.symbolic-addition__bridge--compact .symbolic-addition__bridge-track {
-  inset-block-start: 2.75rem;
+.symbolic-addition__bridge-scale::before {
+  content:"";
+  position:absolute;
+  inset-inline:calc(50% / 11);
+  bottom:2.5rem;
+  height:var(--rule-frame);
+  background:var(--color-frame);
 }
 
 .symbolic-addition__bridge-ticks {
@@ -122,8 +124,9 @@
 .symbolic-addition__bridge-tick {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  min-height: 7.5rem;
+  min-height: 10.5rem;
   justify-items: center;
   align-content: end;
   gap: var(--space-xs);
@@ -133,7 +136,7 @@
 }
 
 .symbolic-addition__bridge--compact .symbolic-addition__bridge-tick {
-  min-height: 4.75rem;
+  min-height: 6.5rem;
   font-size: var(--text-sm);
 }
 
@@ -142,6 +145,12 @@
   width: var(--rule-thin);
   height: 1.25rem;
   background: var(--color-frame);
+}
+
+/* Leave room for both digits of 10 while keeping every tick on the line. */
+.symbolic-addition__bridge-mark + span {
+  font-size: min(1em, 7cqi);
+  line-height: 1.75rem;
 }
 
 .symbolic-addition__bridge-tick--landmark .symbolic-addition__bridge-mark {
@@ -172,28 +181,29 @@
   background: var(--color-group-b);
   color: var(--color-ink);
 }
+.symbolic-addition__bridge-tick:nth-last-child(-n+2) .symbolic-addition__bridge-marker { right:0; }
+.symbolic-addition__bridge-tick:nth-child(-n+2) .symbolic-addition__bridge-marker { left:0; }
 
 .symbolic-addition__bridge-jumps {
   position: absolute;
-  inset: 0;
+  inset: 0 calc(50% / 11);
   pointer-events: none;
 }
 
 .symbolic-addition__bridge-jump {
   position: absolute;
   inset-inline-start: var(--jump-left);
-  inset-block-start: 3.75rem;
+  inset-block-start: 5.1rem;
   width: var(--jump-width);
   height: 1.5rem;
   border-block-start: var(--rule-frame) solid var(--color-group-a-deep);
   border-inline-end: var(--rule-frame) solid var(--color-group-a-deep);
   border-radius: 0 1.5rem 0 0;
-  transform: translateX(50%);
   animation: symbolic-jump-arrive var(--dur-short) var(--ease-out) both;
 }
 
 .symbolic-addition__bridge--compact .symbolic-addition__bridge-jump {
-  inset-block-start: 0.75rem;
+  inset-block-start: 1.45rem;
 }
 
 .symbolic-addition__bridge-jump::after {
@@ -219,6 +229,7 @@
 .symbolic-addition__answer-area,
 .symbolic-addition__hint-area {
   display: grid;
+  min-width: 0;
   justify-items: start;
   gap: var(--space-sm);
 }
@@ -274,12 +285,15 @@
 .symbolic-addition__text-action {
   width: fit-content;
   min-height: 2.75rem;
-  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 
 .symbolic-addition__primary-action {
-  padding: var(--space-sm) var(--space-lg);
+  padding: var(--space-sm) min(var(--space-lg), 5vw);
   border: var(--rule-thin) solid var(--color-ink);
   border-radius: var(--radius-control);
   background: var(--color-ink);
@@ -354,8 +368,8 @@
 }
 
 @keyframes symbolic-jump-arrive {
-  from { opacity: 0; transform: translateX(50%) translateY(-0.35rem); }
-  to { opacity: 1; transform: translateX(50%); }
+  from { opacity: 0; transform: translateY(-0.35rem); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {

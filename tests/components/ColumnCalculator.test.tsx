@@ -1,13 +1,13 @@
 import {render,screen,fireEvent,waitFor} from '@testing-library/preact';
 import {afterEach,describe,it,expect,vi} from 'vitest';
 import ExplainingCalculator from '../../src/components/learning/ExplainingCalculator';
-function column(){render(<ExplainingCalculator/>);fireEvent.click(screen.getByRole('button',{name:'Bersusun',exact:true}));}
-function fill(a:string,operation:string,b:string){fireEvent.input(screen.getByLabelText('Bilangan pertama'),{target:{value:a}});fireEvent.change(screen.getByLabelText('Operasi',{exact:true}),{target:{value:operation}});fireEvent.input(screen.getByLabelText('Bilangan kedua'),{target:{value:b}});fireEvent.click(screen.getByRole('button',{name:'Hitung',exact:true}));}
+function column(){render(<ExplainingCalculator/>);fireEvent.click(screen.getByRole('button',{name:'Bersusun'}));}
+function fill(a:string,operation:string,b:string){fireEvent.input(screen.getByLabelText('Bilangan pertama'),{target:{value:a}});fireEvent.change(screen.getByLabelText('Operasi',{exact:true}),{target:{value:operation}});fireEvent.input(screen.getByLabelText('Bilangan kedua'),{target:{value:b}});fireEvent.click(screen.getByRole('button',{name:'Hitung'}));}
 afterEach(()=>history.replaceState({},'','/'));
 describe('column calculator',()=>{
   it('supports selecting the method from the guide URL',async()=>{
     history.replaceState({},'','/kalkulator?cara=bersusun');render(<ExplainingCalculator/>);
-    await waitFor(()=>expect(screen.getByRole('button',{name:'Bersusun',exact:true})).toHaveAttribute('aria-pressed','true'));
+    await waitFor(()=>expect(screen.getByRole('button',{name:'Bersusun'})).toHaveAttribute('aria-pressed','true'));
     expect(screen.getByRole('button',{name:'1000 − 278'})).toBeVisible();
   });
   it('focuses result and each navigated step, including return to the first',async()=>{
@@ -61,6 +61,6 @@ describe('column calculator',()=>{
     const store=vi.spyOn(localStorage,'setItem');column();fill('12,5','add','1');expect(screen.getByRole('alert')).toHaveTextContent('Cara biasa');expect(screen.getByLabelText('Bilangan pertama')).toHaveFocus();expect(screen.getByLabelText('Bilangan pertama')).toHaveAttribute('aria-invalid','true');
     fill('10','divide','0');expect(screen.getByRole('alert')).toHaveTextContent('nol');expect(screen.getByLabelText('Bilangan kedua')).toHaveFocus();
     fill('10','divide','2');expect(screen.getByTestId('calculator-result')).toHaveTextContent('hasil bagi 5, sisa 0');expect(store).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button',{name:'Kosongkan'}));expect(screen.queryByRole('table')).not.toBeInTheDocument();expect(screen.getByRole('button',{name:'Bersusun',exact:true})).toHaveAttribute('aria-pressed','true');
+    fireEvent.click(screen.getByRole('button',{name:'Kosongkan'}));expect(screen.queryByRole('table')).not.toBeInTheDocument();expect(screen.getByRole('button',{name:'Bersusun'})).toHaveAttribute('aria-pressed','true');
   });
 });

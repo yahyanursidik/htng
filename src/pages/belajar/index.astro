@@ -1,5 +1,28 @@
 ---
+import Listen from "../../components/guide/Listen";
+import GuideButton from "../../components/guide/GuideButton";
+import LessonArt from "../../components/guide/LessonArt";
 import AppLayout from "../../layouts/AppLayout.astro";
-import {gradeDescriptions,lessons} from "../../learning/curriculum/catalog";
+import GradeCatalogue from "../../components/GradeCatalogue.astro";
+import Icon from "../../components/guide/Icon";
+const options=[
+  ["table","Tabel hitung","Pilih angka, hitung apel, lalu tebak hasilnya.","/tabel"],
+  ["picture","Contoh visual","Pilih gambar buah atau kendaraan.","/contoh"],
+  ["play","Bermain dengan benda","Susun, kelompokkan, lalu hitung.","/cpa"],
+  ["book","Lab penjumlahan","Isi bingkai atau lompat di garis bilangan.","/lab"],
+  ["calculator","Hitung bersusun","Lihat tiap langkahnya di atas kertas.","/bersusun"],
+] as const;
 ---
-<AppLayout title="Pilih kelas"><header class="page-heading"><h1>Pilih titik awal belajar.</h1><p>Kelas membantu mengatur urutan, bukan membatasi kemampuan. Mulai dari konsep yang masih perlu dilihat dengan benda atau gambar.</p></header><nav class="grade-catalogue" aria-label="Pilih kelas">{gradeDescriptions.map((description,i)=><a class="grade-item" href={`/belajar/kelas-${i+1}`}><span class="grade-number">{i+1}</span><div><h2>Kelas {i+1}</h2><p>{description}</p><span>{lessons.filter(l=>l.grade===i+1).length} aktivitas inti</span></div><span aria-hidden="true">→</span></a>)}</nav><section class="support-band"><h2>Bayangkan dengan benda sehari-hari.</h2><p>60 contoh kelas 1–6 dengan mobil, motor, mangga, stroberi, dan semangka. Lihat penjelasan benda–gambar–simbol, lalu coba latihan dengan angka berbeda.</p><a class="button" href="/contoh">Contoh visual</a></section><section class="support-band"><h2>Pahami cara hitung bersusun.</h2><p>Pelajari tambah, kurang, kali, dan bagi melalui nilai tempat. Lihat tata cara dan contoh, lalu gunakan kalkulator dengan langkah yang dapat dibaca satu per satu.</p><a class="button" href="/bersusun">Hitung bersusun</a></section><section class="support-band"><h2>Baru mulai memahami penjumlahan?</h2><p>Lab memiliki bingkai sepuluh, garis bilangan, cerita, dan latihan menjelaskan cara.</p><a href="/lab">Buka lab penjumlahan</a></section><section class="support-band"><h2>Belajar lewat CPA</h2><p>Hubungkan benda nyata, gambar, dan simbol. Ada 14 permainan konsep kelas 1–6 serta contoh terbimbing di setiap materi yang sudah tersedia.</p><a class="button" href="/cpa">Jelajahi CPA</a></section></AppLayout>
+<AppLayout title="Pilih kelas">
+  <header class="page-heading class-heading">
+    <h1>Pilih kelasmu</h1>
+    <GuideButton client:load autoRead={false} text="Pilih kelasmu. Baru mulai? Ketuk tiga apel."/>
+  </header>
+  <GradeCatalogue sound/>
+  <div class="first-lesson tap-row"><LessonArt topic="menghitung"/><h2>Baru mulai?</h2><a class="button" href="/belajar/menghitung"><Icon name="touch"/>Hitung benda</a><a href="/"><Icon name="picture"/>Petik apel</a></div>
+  <section><h2>Pilih cara belajar</h2>
+    <ul class="explore-list spoken-links">{options.map(([icon,title,text,href])=>
+      <li><LessonArt topic={icon}/><div><a href={href}>{title}<Icon name="next" size={20}/></a><p>{text}</p></div><Listen guidedOnly compact client:visible label={"Dengar "+title} text={title+". "+text}/></li>)}
+    </ul>
+  </section>
+</AppLayout>

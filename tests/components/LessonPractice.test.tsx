@@ -8,18 +8,18 @@ import { readGuestAttempts } from "../../src/lib/account/api";
 beforeEach(()=>{localStorage.clear();vi.spyOn(Math,"random").mockReturnValue(0);vi.stubGlobal("fetch",vi.fn().mockResolvedValue({ok:true,json:async()=>({user:null,profiles:[],activeProfileId:null,csrf:null})}));});
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 describe("concept practice",()=>{
-  it("keeps answer and reasoning separate, records retries as supported, fades model",async()=>{
+  it("keeps answer and reasoning separate, records retries as supported, keeps pictures available",async()=>{
     render(<LessonPractice lessonId="menjumlah"/>);await screen.findByText(/Mode tamu/);
     const q=generateQuestion("menjumlah",0);fireEvent.input(screen.getByLabelText("Jawaban"),{target:{value:String(q.expected)}});
     fireEvent.click(screen.getByLabelText(q.reasons[(q.correctReason+1)%3]!));fireEvent.click(screen.getByRole("button",{name:"Periksa jawaban"}));
     await screen.findByText(/Jawabannya tepat. Periksa lagi alasan/);expect(readGuestAttempts()[0]?.reasonCorrect).toBe(false);
     fireEvent.click(screen.getByLabelText(q.reasons[q.correctReason]!));fireEvent.click(screen.getByRole("button",{name:"Periksa jawaban"}));await screen.findByText(/^Ya\./);
     await waitFor(()=>expect(readGuestAttempts()).toHaveLength(2));expect(readGuestAttempts()[1]?.independent).toBe(false);
-    fireEvent.click(screen.getByRole("button",{name:"Soal berikutnya"}));expect(screen.getByRole("button",{name:"Sembunyikan model"})).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button",{name:"Lewati soal"}));expect(screen.getByRole("button",{name:"Tampilkan model"})).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button",{name:"Petunjuk 0/3"}));expect(screen.getByRole("button",{name:"Sembunyikan model"})).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Soal berikutnya"}));expect(screen.getByRole("button",{name:"Tutup gambar"})).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Lewati soal"}));fireEvent.click(screen.getByRole("button",{name:"Tutup gambar"}));expect(screen.getByRole("button",{name:"Lihat gambar"})).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button",{name:"Petunjuk 0/3"}));expect(screen.getByRole("button",{name:"Tutup gambar"})).toBeInTheDocument();
   });
-  it("rejects invalid numeric answer without recording",async()=>{render(<LessonPractice lessonId="menjumlah"/>);await screen.findByText(/Mode tamu/);fireEvent.input(screen.getByLabelText("Jawaban"),{target:{value:"1e3"}});fireEvent.click(screen.getByRole("button",{name:"Periksa jawaban"}));expect(await screen.findByText(/Tulis angka\. Untuk desimal/)).toBeInTheDocument();expect(readGuestAttempts()).toHaveLength(0);});
+  it("rejects invalid numeric answer without recording",async()=>{render(<LessonPractice lessonId="menjumlah"/>);await screen.findByText(/Mode tamu/);fireEvent.input(screen.getByLabelText("Jawaban"),{target:{value:"1e3"}});fireEvent.click(screen.getByRole("button",{name:"Periksa jawaban"}));expect(await screen.findByText(/Ketuk angka atau ketik jawabanmu/)).toBeInTheDocument();expect(readGuestAttempts()).toHaveLength(0);});
   it("preserves one pending server attempt and retries the same ID",async()=>{
     const session={user:{id:"parent",name:"Bunda",email:"parent@example.test"},profiles:[{id:"child",nickname:"Anak",grade:1}],activeProfileId:"child",csrf:"test-token"};const ids:string[]=[];
     vi.stubGlobal("fetch",vi.fn().mockImplementation(async(path:string,options?:RequestInit)=>{if(path==="/api/attempts"){ids.push(JSON.parse(String(options?.body)).id);if(ids.length===1)throw new TypeError("offline");return {ok:true,json:async()=>({ok:true})};}return {ok:true,json:async()=>session};}));

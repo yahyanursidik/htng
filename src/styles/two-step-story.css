@@ -1,0 +1,314 @@
+.solo-finish .two-start {
+  width: 100%;
+  font-size: 1.12rem;
+  padding-inline: 8px;
+}
+.open-page[data-format="two-step"] .solo-heading {
+  font-size: clamp(1.12rem, 5.8cqi, 1.42rem);
+  text-wrap: balance;
+}
+.open-page[data-format="two-step"] .open-record {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) 25px;
+}
+.open-page[data-format="two-step"] .open-record-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font: 900 clamp(1rem, 4.7cqi, 1.2rem)/1.1 var(--font-display);
+}
+.link-round .solo-heading:has(button) {
+  justify-content: space-between;
+}
+.link-round .tale-caption {
+  font-size: clamp(1rem, 5cqi, 1.22rem);
+}
+.link-track,
+.link-track > *,
+.link-part,
+.link-trace > div,
+.link-expression,
+.link-beads {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-weight: 900;
+  min-width: 0;
+}
+.link-track {
+  color: #275577;
+}
+.link-track span,
+body .open-page .link-track button.quiet {
+  min-width: 63px;
+  min-height: 38px;
+  line-height: 1.06;
+  color: #245377;
+  background: white;
+  border-radius: 13px;
+  border: 2px solid #8fadc4;
+  font-size: 1.2rem;
+  padding: 2px 9px;
+}
+body .open-page .link-track button.quiet {
+  min-height: 44px;
+  background: #eaf6ff;
+  border-color: #316c92;
+  box-shadow: none;
+  font-weight: 900;
+}
+.link-track span[data-on="true"],
+.link-part b {
+  background: #ffdc73;
+  color: #513508;
+  border-color: #996005;
+}
+.link-track span[data-saved="true"] {
+  background: #ddf6e3;
+  color: #135d36;
+  border-color: #287749;
+}
+.link-round .open-form .second-picture .tale-caption {
+  font-size: 1rem;
+  color: #124366;
+}
+.link-explained,
+.link-math,
+.link-trace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.link-trace {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.link-part,
+.link-trace > div,
+.link-carried,
+.link-math {
+  border-radius: 14px;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 5.15cqi, 1.2rem);
+  padding: 6px;
+  background: #e5f4ff;
+}
+.link-carried p {
+  color: #154871;
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0;
+}
+.link-part b,
+.link-trace b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1rem;
+  min-width: 28px;
+  height: max(28px, 1.32em);
+  border: 2px solid currentColor;
+}
+.link-trace > div {
+  background: #fff0cd;
+  color: #864007;
+  flex-wrap: wrap;
+}
+.link-trace > div[data-right="true"] {
+  background: #dbf8e2;
+  color: #126136;
+}
+.link-trace > div[data-pending="true"] {
+  background: #e5f4ff;
+  color: #154871;
+}
+.link-trace [role="img"] {
+  display: grid;
+}
+.link-round .solo-review .story-picture .pair-stage,
+.link-explained .story-picture .pair-stage {
+  max-width: 235px;
+}
+.link-explained .second-picture,
+.link-round .solo-review .story-picture {
+  gap: 5px;
+}
+body .link-round .link-explained button.visual-review.why-card.quiet {
+  margin: 0 auto;
+}
+.link-round .link-explained {
+  outline: 0;
+}
+.link-carried .link-beads {
+  display: none;
+}
+.link-round .link-carried .link-math {
+  padding: 2px;
+}
+.link-carried .link-expression span:first-child,
+.link-carried .link-expression strong {
+  padding: 2px;
+}
+.link-math {
+  background: #fff6db;
+  border: 2px solid #b98329;
+  padding: 8px 5px;
+}
+.link-expression,
+.link-beads {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.link-expression span:first-child,
+.link-expression strong {
+  border-radius: 9px;
+  padding: 5px;
+  background: #cceaff;
+}
+.link-expression strong {
+  background: #c5f2cf;
+  color: #114e2a;
+}
+.link-carried .link-math,
+.link-carried .link-expression strong {
+  background: #fff;
+  border: none;
+  color: #123e60;
+}
+.link-beads i {
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #85dcff;
+  border: 2px solid #123e60;
+  position: relative;
+}
+.link-beads i[data-action="come"] {
+  background: #ffcd46;
+}
+.link-beads i[data-action="leave"] {
+  background: #fbdfd0;
+}
+.link-beads i[data-action="leave"]::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -4px;
+  width: 20px;
+  height: 3px;
+  border-radius: 3px;
+  background: #a13523;
+  transform: rotate(-45deg);
+}
+.open-page .link-round .story-picture .pair-stage {
+  display: block;
+  min-height: 0;
+}
+.open-page .link-round .story-picture .pair-stage .solo-art {
+  min-height: 0;
+  height: auto;
+}
+@media (max-height: 690px) {
+  body .open-page .link-round :is(.open-next, .open-fix, .open-back, .link-example-turn) {
+    min-height: 44px;
+    padding-block: 5px;
+  }
+  .link-round .open-demo .story-picture {
+    gap: 3px;
+  }
+  .link-round .solo-review .link-explained .link-part {
+    padding-block: 1px;
+  }
+  .link-round .solo-review .link-explained .second-picture .pair-stage {
+    max-width: 154px;
+  }
+  .link-round .open-demo .story-picture .pair-stage {
+    max-width: 175px;
+  }
+
+  .link-round :is(.open-demo, .solo-review) {
+    gap: 5px;
+  }
+  .link-round .link-part,
+  .link-round .link-math {
+    padding: 3px;
+    gap: 4px;
+  }
+  .link-round .link-part {
+    font-size: 1rem;
+  }
+  .link-round .link-expression > * {
+    padding-block: 2px;
+  }
+  body .link-round .link-explained button.why-card > span[data-ok="true"] {
+    padding-block: 3px;
+  }
+  .link-round .link-carried {
+    padding: 0;
+  }
+  .link-round .link-carried p {
+    font-size: 0.95rem;
+  }
+  .link-round .link-carried .link-math {
+    background: #e5f4ff;
+  }
+  .link-round .link-carried .link-expression {
+    line-height: 1;
+  }
+  .link-round .solo-review .link-carried + .story-picture .pair-stage {
+    max-width: 155px;
+  }
+  .link-round .link-explained .second-picture .pair-stage {
+    max-width: 164px;
+  }
+
+  .link-round,
+  .link-round .open-form {
+    gap: 5px;
+  }
+  .link-round .open-picture {
+    padding-bottom: 4px;
+  }
+  .link-round .open-picture .pair-picture {
+    padding-block: 5px 2px;
+  }
+  .link-round .open-picture .pair-stage {
+    max-width: 239px;
+  }
+  .link-round .solo-review .story-picture .pair-stage,
+  .link-explained .story-picture .pair-stage {
+    max-width: 185px;
+  }
+  .link-round .open-form .tale-caption {
+    font-size: 0.94rem;
+  }
+  .link-round .link-explained {
+    gap: 5px;
+  }
+  .open-page .link-round .solo-heading .tale-replay {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .second-picture .step-come {
+    animation: step-move 0.9s ease-in-out 2;
+  }
+  .second-picture .step-go {
+    animation: step-move 0.9s ease-in-out 2 reverse;
+  }
+  .link-beads i,
+  .link-track [data-on="true"] {
+    animation: ink-in 0.23s ease-out both;
+  }
+  @keyframes step-move {
+    0% {
+      transform: translateX(4px);
+    }
+    100% {
+      transform: translateX(-4px);
+    }
+  }
+}

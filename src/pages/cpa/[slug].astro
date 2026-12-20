@@ -1,8 +1,21 @@
 ---
 import AppLayout from "../../layouts/AppLayout.astro";
+import {tableForLesson} from "../../learning/tables/engine";
 import CPAGame from "../../components/learning/CPAGame";
+import Icon from "../../components/guide/Icon";
 import {games} from "../../learning/cpa/engine";
 export function getStaticPaths(){return games.map(game=>({params:{slug:game.id},props:{game}}));}
 const {game}=Astro.props;
+const table=tableForLesson(game.lessonId);
 ---
-<AppLayout title={game.title} learning><a class="back-link" href="/cpa">← Semua permainan CPA</a><header class="lesson-heading"><h1>{game.title}</h1><p>Kelas {game.grade} · {game.description}</p></header><CPAGame gameId={game.id} client:load/><section class="support-band"><h2>Hubungkan ke latihan materi</h2><a href={`/belajar/${game.lessonId}#contoh-cpa`}>Buka konsep, contoh CPA, dan latihan</a><p>Catatan permainan ini hanya di browser, meskipun pendamping sudah masuk akun.</p></section></AppLayout>
+<AppLayout title={game.title} learning>
+  <a class="back-link" href={`/cpa#kelas-${game.grade}`}><Icon name="back"/>Permainan kelas {game.grade}</a>
+  <header class="lesson-heading"><h1>{game.title}</h1></header>
+  <CPAGame gameId={game.id} client:load/>
+  <section class="support-band">
+    <h2>Lanjut belajar</h2>
+    <a href={`/belajar/${game.lessonId}#contoh-cpa`} class="more-link"><Icon name="picture"/>Lihat contoh langkah demi langkah</a>
+    {table&&<a class="more-link" href={table.path}><Icon name="table"/>Tabel {table.name.toLowerCase()}</a>}
+    <p>Catatan permainan ini hanya disimpan di browser, meskipun pendamping sudah masuk akun.</p>
+  </section>
+</AppLayout>

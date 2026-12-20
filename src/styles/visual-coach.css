@@ -1,0 +1,85 @@
+/* One current action. Keyboard focus keeps its own, independent outline. */
+.question-sign {
+  font:900 clamp(1.25rem,4vw,1.65rem)/1.28 var(--font-display);
+  font-variant-numeric:tabular-nums;
+  color:#104e7a;
+  margin:.4rem 0;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.visual-review,.finish-track,.picture-hint {
+  display:flex;align-items:center;gap:.6rem;justify-content:center;flex-wrap:wrap;
+  margin:.8rem 0;color:#154067;
+}
+.visual-review>span {
+  display:flex;gap:.45rem;justify-content:center;align-items:center;
+  flex:1 1 7.2rem;min-height:4.3rem;max-width:100%;min-width:0;
+  padding:.35rem .55rem;background:#fff;border:2px dashed #af6414;border-radius:.9rem;
+}
+.visual-review>span[data-ok=true] {border:2px solid #328249;}
+.visual-review strong,.picture-hint b {font:900 1.6rem/1.15 var(--font-display);overflow-wrap:anywhere;min-width:0;}
+.visual-review > span > .guide-icon {
+  background:#ffd361;color:#522a00;padding:.25rem;border-radius:50%;flex:none;width:30px;height:30px;
+}
+.visual-review > span[data-ok=true] > .guide-icon {background:#167036;color:white;}
+.visual-review>span:has(.reason-drawing) {flex:2 1 13rem;}
+.visual-review .reason-drawing {width:min(12.6rem,80%);height:auto;min-width:0;}
+.picture-hint {justify-content:flex-start;}
+.picture-hint .reason-drawing {width:min(9rem,100%);background:#fff;border-radius:.5rem;}
+.picture-hint b {padding:.2em .35em;background:white;border-radius:.45rem;}
+.finish-track > span {
+  display:grid;place-items:center;width:clamp(32px,10vw,48px);aspect-ratio:1;
+  background:white;color:#425f7b;border-radius:50%;border:2px dashed #62819b;font-size:23px;
+}
+.finish-track > span[data-complete=true] {background:#1b703a;color:#fff;border:2px solid #0c5e31;}
+.reason-options {min-width:0;container-type:inline-size;}
+.visual-stage {display:inline-flex;gap:.3rem;align-items:center;color:#1b486d;}
+.visual-stage .guide-icon {flex:none;}
+[data-invite=true] {position:relative;}
+[data-invite=true]>.pick-hand {
+  position:absolute;width:30px;height:auto;right:2px;left:auto;top:auto;bottom:-11px;
+  pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px #16395240);
+}
+.story-player .story-next,.practice .continue-lesson,.feedback-next {scroll-margin-block:1rem;}
+:is(.example-answer,.cpa-game,.practice) :is(fieldset,button,.digit-choices,.number-options) {scroll-margin-block:1.25rem;}
+@media(prefers-reduced-motion:no-preference) {
+  [data-invite=true]>.pick-hand,.story-advance[data-invite=true]>.guide-icon:only-of-type,.game-board [data-point=true]::before {animation:tap-cue .92s ease-in-out 2;}
+  .finish-track > span[data-complete=true],.visual-review .guide-icon {animation:confirm-cue .38s ease-out backwards;}
+  @keyframes tap-cue {45% {translate:-3px -5px;scale:.91;}}
+  @keyframes confirm-cue {from {transform:scale(.85);} 60% {transform:scale(1.06);}}
+}
+
+.story-player:has(.fruit-model):not(:has(.paired-apples)) .story-advance .pick-hand,
+.story-player:has(.mark-apple .pick-hand) .story-advance .pick-hand,
+.practice:has(.number-option [aria-pressed=true]) .story-player .pick-hand {display:none;}
+.fruit-model .count-progress {margin-top:.75rem;display:flex;gap:.5rem;align-items:center;justify-content:center;color:#153e61;}
+.count-progress strong {min-width:1.55em;border-radius:50%;padding:.15em;background:#153e61;color:white;text-align:center;font:900 1.3rem/1.25 var(--font-display);}
+.practice-path .quiet[data-past=true] {background:#e5f3fe;border-color:#7ca5bf;}
+[data-turn="1"] .answer-field .guide-icon,[data-turn="2"] legend .guide-icon {color:#774308;background:#ffe192;border-radius:50%;width:30px;height:30px;padding:4px;}
+[data-turn="3"] button[type=submit]:not(:disabled),.example-actions [data-ready=true],.feedback-next {
+  box-shadow:0 0 0 3px white,0 0 0 6px #ffc552;
+}
+[data-turn="1"] :is(.digit-choices,.number-options),[data-turn="2"] .reason-options {
+  border-radius:.85rem;
+  outline:3px solid #f3ba42;
+  outline-offset:4px;
+}
+:is(.practice,.example-answer,.cpa-game) .number-option button.quiet[aria-pressed=true] {background:#d7f0ff;border-color:#1069a1;color:#0d4a71;}
+@media(prefers-reduced-motion:no-preference) {
+  .count-progress .guide-icon,[data-turn="2"] legend .guide-icon,[data-turn="3"] button[type=submit] .guide-icon{animation:tap-pop .55s ease-out 2;}
+}
+
+.fruit-model .count-tools:not(:empty) {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem;margin-top:.55rem;}
+.fruit-model .count-tools .count-progress {margin:0;min-height:46px;}
+.story-player .story-advance>.pick-hand {right:-5px;bottom:-14px;width:27px;}
+.example-answer > input {margin-bottom:.95rem;}
+.visual-example .example-answer .reason-read label {border:2px solid #85a5bd;border-radius:.8rem;}
+.visual-example .example-answer .reason-options {display:grid;gap:.5rem;}
+.visual-example .example-next .example-actions .quiet {background:white;color:#104771;border-color:#397fad;}
+.visual-example .example-modes button[aria-pressed=false] {color:#164b71;background:white;border-color:#397fad;}
+.visual-example .example-answer .number-option button[aria-pressed=true] {color:#0d4a71;background:#d7f0ff;border-color:#1069a1;}
+button.picture-hint.quiet {display:flex;max-width:100%;min-height:48px;background:white;justify-content:center;flex-wrap:wrap;}
+button.picture-hint .reason-drawing {width:min(13rem,100%);height:auto;}
+:is(.cpa-game,.visual-example,.practice) form[data-turn]:not([data-turn="3"]) button[type=submit]:not(:disabled) {
+  background:#f4f9ff;color:#14496f;border-color:#709ab6;
+}

@@ -1,0 +1,497 @@
+.solo-finish .open-start {
+  width: 100%;
+  font-size: 1.1rem;
+}
+.open-page .solo-header {
+  padding-block: 6px;
+}
+.open-page .solo-path {
+  font-size: 1.2rem;
+  font-weight: 900;
+  gap: 7px;
+}
+.open-page .solo-path span[data-status="alone"] {
+  color: #126436;
+  background: #dcf8e2;
+  border-color: #238149;
+}
+.open-page .solo-path span[data-status="together"] {
+  color: #72430a;
+  background: #fff1cb;
+  border-color: #965d09;
+}
+.open-page .solo-path span[data-status="answer"] {
+  color: #164972;
+  background: #e3f4ff;
+  border-color: #41729c;
+}
+.open-round,
+.open-form,
+.open-demo,
+.open-summary,
+.open-key,
+.open-page .solo-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+  margin: 0;
+}
+.open-picture {
+  background: #eaf6ff;
+  border-radius: 19px;
+  padding: 0 8px 8px;
+}
+.open-picture .pair-picture {
+  padding: 10px 0 5px;
+  gap: 5px;
+}
+.open-page .solo-sign {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.open-page .pair-stage {
+  width: min(100%, 336px);
+}
+.open-page .pair-picture[data-topic="menghitung"] .pair-stage,
+.open-page .pair-picture[data-topic="menghitung"] .solo-art {
+  min-height: 0;
+}
+.open-picture .pair-stage {
+  border-radius: 10px;
+}
+.work-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.work-ink[tabindex] {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+.work-ink:focus-visible {
+  outline: 3px solid #105682;
+  outline-offset: 2px;
+  border-radius: 9px;
+}
+.open-tools,
+.open-tools > span,
+.open-stamps,
+.open-entry,
+.open-method,
+.open-value,
+.open-method-kept,
+.open-message,
+.open-alert,
+.open-trace > *,
+.open-key span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 850;
+  line-height: 1.15;
+  margin: 0;
+}
+.open-page .guide-icon {
+  flex: none;
+}
+.open-tools > span {
+  flex: 1;
+  justify-content: flex-start;
+  padding-left: 6px;
+  font-size: clamp(0.91rem, 4.45cqi, 1.08rem);
+  text-align: left;
+}
+body .open-page :is(.open-tools, .open-stamps) button.quiet {
+  min-height: 44px;
+  height: 44px;
+  min-width: 44px;
+  width: 44px;
+  margin: 0;
+  padding: 2px;
+  color: #11486e;
+  background: white;
+  border: 2px solid #5086ab;
+  box-shadow: none;
+  border-radius: 13px;
+  touch-action: manipulation;
+}
+body .open-page :is(.open-tools, .open-stamps) button:disabled {
+  opacity: 0.55;
+}
+.open-form .open-method,
+.open-form .open-value,
+.open-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border: 2px solid #326d95;
+  border-radius: 14px;
+  padding: 0 10px;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+.open-form .open-method {
+  border-style: dashed;
+  border-color: #6891ac;
+  color: #225379;
+}
+.open-form .open-value,
+.open-dots {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  justify-content: center;
+}
+body .open-page .open-form input {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 4px;
+  box-shadow: none;
+  border-radius: 10px;
+  min-height: 46px;
+  min-width: 0;
+  margin: 0;
+  width: 100%;
+  font: 850 clamp(1.12rem, 5.8cqi, 1.38rem)/1.2 var(--font-display);
+  color: #0e3757;
+  scroll-margin-block: 54px;
+  font-variant-numeric: tabular-nums;
+}
+.open-page .open-value > span {
+  flex: none;
+  white-space: nowrap;
+}
+body .open-page .open-value input {
+  flex: 1;
+  width: 0;
+  font-size: clamp(1.45rem, 7.1cqi, 1.7rem);
+  text-align: center;
+}
+.open-page
+  .pair-picture:is([data-topic="desimal"], [data-topic="bilangan-negatif"], [data-topic="volume"])
+  .ink-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.62);
+}
+.open-method:focus-within,
+.open-value:focus-within {
+  outline: 3px solid #105682;
+  outline-offset: 2px;
+}
+body .open-page input::placeholder {
+  color: #496881;
+  opacity: 1;
+}
+.open-method-kept,
+.open-form .open-method:has(input[readonly]) {
+  background: #ddf7e2;
+  color: #146236;
+  padding-block: 5px;
+  border-radius: 10px;
+}
+.open-equals {
+  font: 900 1.75rem/1 var(--font-display);
+  margin-inline: 6px;
+}
+.open-dots {
+  display: grid;
+  grid-template-columns: repeat(5, 13px);
+  justify-content: center;
+  place-content: center;
+  gap: 5px;
+  padding: 6px;
+}
+.open-dots i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #52bdf3;
+  border: 2px solid #123e60;
+}
+/* Undo appears on the left so the next tap still adds a dot. */
+.open-page .open-stamps {
+  flex-direction: row-reverse;
+}
+body .open-page .open-stamps button:first-child {
+  background: #ffdf83;
+  border-color: #966009;
+  color: #513707;
+  box-shadow: 0 2px #966009;
+}
+.open-page .solo-actions {
+  gap: 10px;
+  margin-top: 2px;
+}
+.open-page .open-check {
+  flex: 1 1 auto;
+}
+.open-page button {
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+.open-page .solo-actions button {
+  padding-inline: 13px;
+  gap: 6px;
+}
+.open-alert,
+.open-message {
+  color: #874407;
+}
+.open-page .open-message b {
+  font-size: 1.35rem;
+}
+.open-page .open-alert {
+  font-size: 1rem;
+}
+.open-paper,
+.open-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  border-radius: 16px;
+  background: #edf6fc;
+  padding: 6px;
+}
+.open-paper .pair-picture,
+.open-record .pair-picture {
+  padding: 3px;
+  background: white;
+  border-radius: 11px;
+}
+.open-trace {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.open-trace > *,
+.open-record-value {
+  font: 900 clamp(1rem, 5.5cqi, 1.3rem)/1.15 var(--font-display);
+  overflow-wrap: anywhere;
+  padding: 4px;
+}
+.open-trace > b[data-correct="false"] {
+  color: #8c4508;
+  background: #ffefce;
+  border-radius: 10px;
+}
+.open-trace > b[data-correct="true"],
+.open-paper[data-match="true"] .open-trace > span,
+.open-record[data-status="alone"] > svg {
+  color: #106133;
+}
+.open-page .visual-review[data-retry] {
+  margin: 0;
+}
+.open-page [data-outcome="alone"] .solo-heading {
+  color: #126436;
+}
+.open-record {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 29px;
+}
+.open-record[data-status="together"] > svg {
+  color: #8d540a;
+}
+.open-page .open-key {
+  font-size: 1rem;
+  gap: 6px;
+}
+.open-page .open-key span {
+  justify-content: flex-start;
+  text-align: left;
+}
+@container (max-width:16rem) {
+  .open-tools {
+    flex-wrap: wrap;
+  }
+  .open-tools > span {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .open-entry:has(.open-dots) {
+    flex-wrap: wrap;
+  }
+  .open-stamps:has(button:nth-child(2)) {
+    flex-basis: 100%;
+  }
+  .open-page .solo-path {
+    gap: 3px;
+  }
+  .open-record {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 23px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .open-page .solo-actions button {
+    font-size: 1rem;
+  }
+}
+.open-page .pair-picture[data-topic="nilai-tempat"] .ink-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.76);
+}
+.open-page
+  .pair-picture:is([data-topic="tambah-puluhan"], [data-topic="kurang-puluhan"], [data-topic="waktu"])
+  .ink-line {
+  opacity: 0.58;
+}
+.open-page
+  .pair-picture:is([data-topic="menghitung"], [data-topic="menjumlah"], [data-topic="mengurangi"])
+  .ink-dot
+  circle {
+  fill: none;
+}
+.open-page
+  .pair-picture:is([data-topic="menghitung"], [data-topic="menjumlah"], [data-topic="mengurangi"])
+  .ink-dot
+  circle:last-child {
+  display: none;
+}
+.ink-move polyline {
+  opacity: 0.38;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink-move polyline {
+    animation: trail-out 0.7s ease-out forwards;
+  }
+  @keyframes trail-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+@media (max-height: 690px) {
+  .open-page,
+  .mixed-page[data-round="summary"] {
+    padding-bottom: 10px;
+  }
+  .open-page .solo-finish button,
+  .mixed-page .solo-finish button.quiet {
+    font-size: 1rem;
+    padding-inline: 9px;
+    gap: 4px;
+  }
+  .open-page .open-demo .pair-stage {
+    max-width: 195px;
+  }
+  .open-demo .open-example-paper .pair-picture {
+    padding-block: 4px;
+    gap: 3px;
+  }
+  .open-demo .open-example-paper .solo-prompt {
+    font-size: 0.94rem;
+  }
+  .open-demo .open-example-paper {
+    padding-bottom: 3px;
+  }
+
+  .open-page,
+  .open-round,
+  .open-demo,
+  .open-form,
+  .open-page .solo-review {
+    gap: 7px;
+  }
+  .open-page .solo-header {
+    padding-block: 4px;
+  }
+  .open-picture .pair-picture {
+    padding-block: 6px 3px;
+    gap: 3px;
+  }
+  .open-page .solo-sign {
+    font-size: 1.04rem;
+    line-height: 1.1;
+  }
+  .open-page .solo-prompt {
+    font-size: 0.95rem;
+  }
+  .open-page .pair-stage {
+    max-width: 258px;
+  }
+  .open-page .solo-actions button {
+    font-size: 1rem;
+    min-height: 46px;
+    padding-inline: 9px;
+  }
+  .open-summary .pair-stage {
+    max-width: 127px;
+  }
+  .open-summary {
+    gap: 6px;
+  }
+  .open-summary .open-record {
+    padding-block: 3px;
+  }
+  .open-page .open-key {
+    font-size: 0.95rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink-dot,
+  .open-dots i:last-child {
+    animation: ink-in 0.17s ease-out;
+  }
+  .open-picture .open-tools > span svg {
+    animation: solo-invite 0.62s ease-in-out 2;
+  }
+  @keyframes ink-in {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.open-example-paper {
+  background: #eaf6ff;
+  padding-bottom: 7px;
+  border-radius: 18px;
+}
+body .open-page .open-demo-step {
+  margin: auto;
+  min-height: 44px;
+  gap: 12px;
+  color: #123e60;
+  font-weight: 900;
+  padding: 4px 15px;
+  background: white;
+  border: 2px solid #3676ac;
+  border-radius: 13px;
+}
+.open-demo .ink-line:not(.ink-move):not(:last-child) {
+  opacity: 0.35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .open-demo .ink-line:last-child polyline[pathLength] {
+    stroke-dasharray: 1;
+    animation: open-stroke 0.45s ease-out;
+  }
+  @keyframes open-stroke {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

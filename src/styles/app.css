@@ -111,7 +111,7 @@ button.counter--marked { background: var(--color-group-b); color: var(--color-in
 .fraction-part.selected::after,.fraction-part.second::after { content: '/'; display: block; text-align: center; font-size: var(--text-xl); color: var(--color-ink); }
 .unit-grid { display: grid; gap: 0; max-width: 34rem; width: 100%; border: var(--rule-thin) solid var(--color-frame); }
 .unit-grid>span { aspect-ratio: 1; border: var(--rule-thin) solid var(--color-frame); background: var(--color-group-b); color: var(--color-ink); }
-.math-model svg { width: min(100%,20rem); height: auto; fill: var(--color-group-b); stroke: var(--color-frame); stroke-width: 3; }
+.math-model > svg { width: min(100%,20rem); height: auto; fill: var(--color-group-b); stroke: var(--color-frame); stroke-width: 3; }
 .tens { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .ten-rod { width: 2.75rem; display: grid; grid-template-rows: repeat(10,1.2rem); border: var(--rule-thin) solid var(--color-frame); }
 .ten-rod>span { border-bottom: var(--rule-thin) solid var(--color-frame); background: var(--color-group-a); }

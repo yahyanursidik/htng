@@ -1,0 +1,369 @@
+/* A correct selection stays above the comparison, whichever field needs attention. */
+.visual-review.partial-review {
+  --keep: #14683c;
+  --try: #885008;
+  gap: 9px;
+  container-type: inline-size;
+  scroll-margin-block: 14px;
+}
+.visual-review.partial-review > span[data-ok] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  padding: 0;
+  justify-items: stretch;
+  border-radius: 16px;
+}
+.visual-review.partial-review .part-kept[data-ok="true"] {
+  order: -1;
+  grid-template-columns: 54px minmax(0, 1fr);
+  padding: 6px;
+  gap: 6px;
+  background: #edfbef;
+  color: var(--keep);
+  border: 2px solid #298253;
+}
+.visual-review.partial-review .part-change[data-ok="false"] {
+  border-color: #b16b14;
+  background: #fff9eb;
+}
+.partial-review .part-badge {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  color: var(--keep);
+  font: 900 15px/1.25 var(--font-display);
+}
+.partial-review .part-badge .guide-icon {
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  background: var(--keep);
+  color: white;
+  border-radius: 50%;
+}
+.partial-review .part-attempt .part-badge {
+  color: var(--try);
+}
+.partial-review .part-attempt .part-badge .guide-icon {
+  color: #693900;
+  background: #ffda75;
+}
+.partial-review .part-kept .kept-number.repair-keep {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--keep);
+  padding: 0;
+  font: 900 1.45rem/1.1 var(--font-display);
+}
+.partial-review .kept-number strong {
+  display: block;
+  padding: 4px 9px;
+  border-radius: 10px;
+  color: white;
+  background: var(--keep);
+  font: 900 1.5rem/1.15 var(--font-display);
+}
+.partial-review .kept-number .choice-dots {
+  width: min(38%, 74px);
+  height: auto;
+  color: var(--keep);
+}
+.partial-review .part-attempt {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 7px 6px 12px;
+  color: var(--try);
+}
+.partial-review [data-field="number"] .part-attempt,
+.partial-review [data-field="number"] .part-attempt .part-badge {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+.partial-review [data-field="number"] .part-attempt {
+  padding: 5px;
+  justify-content: flex-start;
+  padding-left: 12px;
+}
+.partial-review .part-attempt .method-still,
+.partial-review .part-kept .method-still {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+body .visual-review.partial-review .part-change .repair-play.quiet {
+  display: grid;
+  position: relative;
+  grid-template-columns: 54px minmax(0, 1fr);
+  column-gap: 6px;
+  row-gap: 6px;
+  align-items: center;
+  padding: 12px 6px 6px;
+  background: #e8f6ff;
+  border-top: 1px solid #97c5dd;
+  border-radius: 0 0 13px 13px;
+  color: #123e60;
+}
+body
+  .visual-review.partial-review
+  .part-change
+  .repair-play.quiet:is(:hover, :focus-visible, [data-preview]) {
+  box-shadow: inset 0 0 0 2px #3176a6;
+}
+.partial-review .repair-control {
+  grid-column: 1;
+  grid-row: 1;
+}
+.partial-review .repair-art {
+  grid-column: 2;
+  grid-row: 1;
+}
+.partial-review .part-arrow {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: calc(50% + 30px);
+  top: 0;
+  translate: -50% -50%;
+  border: 1px solid #93c0df;
+  color: #12486e;
+  background: white;
+  height: 23px;
+  width: 32px;
+  border-radius: 9px;
+}
+.partial-review .part-arrow .guide-icon {
+  rotate: 90deg;
+}
+.partial-review .part-link {
+  grid-column: 1/-1;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 2px;
+  border-radius: 9px;
+  background: #fff;
+}
+.partial-review .known-result,
+.change-number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #123e60;
+  font: 900 clamp(1rem, 7.6cqi, 1.45rem)/1.24 var(--font-display);
+  gap: 5px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.change-number .choice-dots {
+  display: block;
+  height: auto;
+  width: 54px;
+  margin: 1px auto 0;
+}
+.change-number:has(.choice-dots) > :is(b, span) {
+  text-align: center;
+}
+.partial-review .known-result[data-long="true"],
+.change-number[data-long="true"] {
+  font-size: clamp(1rem, 6cqi, 1.2rem);
+}
+:is(.visual-review.partial-review, .retry-trail)
+  :is(.change-number b, .change-number strong, .known-result strong) {
+  font: inherit;
+  padding: 3px 6px;
+  border-radius: 7px;
+  min-width: 0;
+  white-space: normal;
+  background: #166a3b;
+  color: white;
+}
+:is(.visual-review.partial-review, .retry-trail) .change-number b {
+  background: #ffe392;
+  color: #663900;
+}
+:is(.visual-review.partial-review, .retry-trail) .change-number strong {
+  color: #085488;
+  border: 2px dashed #196396;
+  background: #eefaff;
+  padding: 1px 6px;
+}
+.partial-review[data-fix="number"][data-phase="look"] .part-kept {
+  box-shadow: 0 0 0 3px #85c79c;
+}
+.partial-review[data-fix="method"][data-phase="look"] .part-attempt {
+  background: #ffebbc;
+  border-radius: 14px 14px 0 0;
+}
+.partial-review[data-phase="look"] :is(.repair-art, .part-link) {
+  opacity: 0.43;
+}
+.partial-review[data-phase="compare"] .part-arrow {
+  background: #ffda75;
+  border-color: #965304;
+}
+.partial-review .part-link[data-final="true"] {
+  box-shadow: inset 0 0 0 2px #2672a0;
+}
+.partial-review .method-still [data-state="before"][data-effect="show"] {
+  opacity: 0.16;
+}
+.coaching.retry:has(.partial-review) {
+  padding: 0;
+  background: transparent;
+}
+.coaching:has(.partial-review) .coach-head {
+  display: none;
+}
+body
+  :is(.coaching, .review-block, .cpa-review):has(.partial-review)
+  > :is(.example-feedback, .feedback, p[role="status"]) {
+  background: transparent;
+  color: #293f50;
+  padding: 0;
+  border: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 650;
+  text-align: center;
+  margin: 8px auto;
+}
+.cpa-review:has(.partial-review) .feedback-actions {
+  padding-top: 2px;
+}
+.review-block:has(.partial-review) .example-actions {
+  margin-block: 16px 6px;
+}
+.repair:has(.partial-review) .partial-review {
+  margin: 0 auto;
+}
+.retry-trail {
+  grid-column: 1/-1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 6px;
+  border-radius: 12px;
+  padding: 6px;
+  background: #e6f3fc;
+  color: #0e527f;
+  font: 900 1.25rem/1.15 var(--font-display);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.retry-trail .change-number {
+  font-size: 1.1rem;
+  gap: 4px;
+}
+.retry-trail .change-number .choice-dots {
+  width: 46px;
+}
+.retry-trail .guide-icon {
+  flex: none;
+}
+.retry-trail .trail-kept,
+.retry-trail .trail-choose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  color: white;
+  background: #166a3b;
+}
+.retry-trail .trail-choose.method-still {
+  display: flex;
+  width: min(65%, 214px);
+  min-height: 0;
+  padding: 3px;
+  gap: 4px;
+  border: 1px solid #86b8da;
+  background: #fff;
+  color: #0e527f;
+}
+.retry-trail .trail-choose > svg:not(.guide-icon) {
+  width: calc(100% - 26px);
+  min-width: 0;
+  height: auto;
+  display: block;
+}
+body
+  :is(.visual-example, .practice, .cpa-game, .activity-page)
+  :is(
+    .method-row label,
+    .number-option button.quiet,
+    .story-problem__number-grid label
+  )[data-previous="true"] {
+  position: relative;
+  border: 2px dashed #89959d;
+  background-color: #f4f5f5;
+  color: #415262;
+  box-shadow: none;
+}
+[data-previous="true"]::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background:
+    linear-gradient(45deg, transparent 42%, #884408 44% 56%, transparent 58%) center/9px 9px no-repeat,
+    linear-gradient(-45deg, transparent 42%, #884408 44% 56%, transparent 58%) center/9px 9px no-repeat
+      #ffe7be;
+  border: 1px solid #a36120;
+  pointer-events: none;
+}
+body .activity-page .story-problem-activity div:has(> .retry-trail) {
+  outline: 3px solid #f3ba42;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .partial-review .part-arrow,
+  .retry-trail > .guide-icon {
+    animation: part-direction 0.56s ease-out both;
+  }
+  .partial-review[data-phase="compare"] .part-arrow {
+    animation: part-forward 0.5s ease-out both;
+  }
+  .partial-review .part-link,
+  .partial-review .repair-art {
+    transition: opacity 0.22s ease-out;
+  }
+  @keyframes part-direction {
+    from {
+      opacity: 0.25;
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes part-forward {
+    50% {
+      transform: translateY(4px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.partial-review, .retry-trail) * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

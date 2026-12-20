@@ -1,5 +1,6 @@
 ---
+import LessonArt from "../components/guide/LessonArt";
 import AppLayout from "../layouts/AppLayout.astro";
 import Family from "../components/account/Family";
 ---
-<AppLayout title="Keluarga"><header class="page-heading"><h1>Tempat belajar keluarga.</h1><p>Profil dan pengaturan dikelola pendamping. Gunakan nama panggilan, lalu pilih kelas yang sesuai titik awal anak.</p></header><Family client:load/></AppLayout>
+<AppLayout title="Keluarga"><header class="page-heading"><div class="section-title"><LessonArt topic="book-open"/><h1>Belajar bersama keluarga</h1></div><p>Profil dan pengaturan dikelola pendamping. Gunakan nama panggilan, lalu pilih kelas yang sesuai titik awal anak.</p></header><Family client:load/></AppLayout>

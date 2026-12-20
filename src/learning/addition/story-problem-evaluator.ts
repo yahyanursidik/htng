@@ -15,6 +15,18 @@ function observation(problem: StoryProblem, state: StoryProblemViewState, contex
 export function reduceStoryProblemState(problem: StoryProblem, state: StoryProblemViewState, intent: StoryProblemIntent, context: StoryProblemEvaluationContext = {}): StoryProblemViewState {
   if (state.complete) return state;
   switch (intent.type) {
+    case "retry-part": {
+      if (state.status !== "incorrect") return state;
+      const keepNumber = state.selectedResult === problem.total;
+      const keepEvent=state.selectedEvent==="add-to";
+      if (!keepNumber && !keepEvent && state.attempts<2) return state;
+      return {
+        ...state, status:"answering", feedback:undefined,
+        selectedEvent: keepEvent ? state.selectedEvent : undefined,
+        selectedResult: keepNumber ? state.selectedResult : undefined,
+        announcement: keepNumber ? "Angkamu tepat. Pilih lagi yang terjadi." : keepEvent ? "Caramu tepat. Pilih lagi angkanya." : "Pilih dulu gambar yang cocok, lalu hitung bendanya.",
+      };
+    }
     case "select-event": return { ...state, selectedEvent: intent.value, inputMethods: methods(state.inputMethods, intent.input), status: state.status === "incorrect" ? "answering" : state.status, feedback: undefined, announcement: intent.value === "add-to" ? "Bertambah dipilih." : "Berkurang dipilih." };
     case "select-result": return { ...state, selectedResult: intent.value, inputMethods: methods(state.inputMethods, intent.input), status: state.status === "incorrect" ? "answering" : state.status, feedback: undefined, announcement: `Jawaban ${intent.value} dipilih.` };
     case "submit": {

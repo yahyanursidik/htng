@@ -1,0 +1,106 @@
+.solo-finish .detect-start {
+  width: 100%;
+  font-size: 1.12rem;
+  padding-inline: 8px;
+}
+.detect-picture .detect-aim {
+  background: #fff5cc;
+  border-color: #7e540e;
+}
+.detect-picture .tale-question,
+.detect-proof .tale-question {
+  text-wrap: balance;
+}
+.detect-picture:is([data-focus="inspect"], [data-focus="separate"]) .detect-aim {
+  outline: 3px dashed #bd4b0a;
+  outline-offset: 1px;
+}
+.detect-item[data-review="skip"] .detect-object {
+  opacity: 0.42;
+}
+.detect-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  border-radius: 13px;
+  overflow: hidden;
+  gap: 7px;
+  padding-bottom: 7px;
+  background: #edf7ff;
+}
+.detect-proof .tale-question {
+  padding-inline: 7px;
+  font-size: clamp(0.96rem, 4.5cqi, 1.07rem);
+}
+.detect-comparison {
+  width: min(100%, 336px);
+  height: auto;
+  display: block;
+}
+.free-page[data-format="detective"] .open-picture .tale-caption {
+  font-size: clamp(0.96rem, 4.65cqi, 1.12rem);
+}
+.free-page[data-format="detective"] .free-solution {
+  gap: 6px;
+}
+.free-page[data-format="detective"] .free-view {
+  margin: 0;
+}
+.free-page[data-format="detective"] .free-replay .pair-stage {
+  max-width: 248px;
+}
+@media (max-height: 690px) {
+  .free-page[data-format="detective"] .open-picture .tale-caption {
+    font-size: 0.94rem;
+    line-height: 1.1;
+  }
+  .free-page[data-format="detective"] .open-picture .detect-picture {
+    gap: 3px;
+  }
+  .free-page[data-format="detective"] .open-picture .pair-stage {
+    max-width: 231px;
+  }
+  .free-page[data-format="detective"] .free-replay .pair-stage {
+    max-width: 195px;
+  }
+  .free-page[data-format="detective"] .open-record .pair-stage {
+    max-width: 81px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detect-picture[data-focus="inspect"] .detect-aim {
+    animation: detect-aim 0.7s ease-in-out 2;
+  }
+  .detect-keep,
+  .detect-skip {
+    animation: detect-ring 0.48s ease-out;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .detect-item[data-review="skip"] .detect-object {
+    animation: detect-set-aside 0.6s ease-out;
+  }
+  @keyframes detect-aim {
+    50% {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes detect-ring {
+    from {
+      transform: scale(0.84);
+      opacity: 0.25;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes detect-set-aside {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.42;
+    }
+  }
+}

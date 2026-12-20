@@ -47,7 +47,7 @@ describe("explaining calculator", () => {
     fireEvent.click(screen.getByRole("button", {name: "Hitung"})); expect(screen.getByRole("alert")).toHaveTextContent("Isi bilangan");
   });
   it("examples only fill inputs; reset clears result and returns focus", () => {
-    render(<ExplainingCalculator />); fireEvent.click(screen.getByRole("button", {name: "17 ÷ 4", exact: true}));
+    render(<ExplainingCalculator />); fireEvent.click(screen.getByRole("button", {name: "17 ÷ 4"}));
     expect(screen.getByLabelText("Bilangan pertama")).toHaveValue("17");
     expect(screen.queryByTestId("calculator-result")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", {name: "Hitung"}));

@@ -1,16 +1,47 @@
 ---
 import "../styles/base.css";
 import "../styles/app.css";
+import "../styles/learning-shell.css";
 import AccountNav from "../components/account/AccountNav";
 import Brand from "../components/Brand.astro";
 import BrandMetadata from "../components/BrandMetadata.astro";
-const {title,description="Belajar matematika SD kelas 1–6 melalui model, percobaan, dan penjelasan.",learning=false}=Astro.props;
-const path=Astro.url.pathname;
+import Icon from "../components/guide/Icon";
+const {title,description="Belajar matematika SD kelas 1–6 melalui gambar, benda, dan latihan.",learning=false}=Astro.props;
+const path=Astro.url.pathname.replace(/\/$/,"");
+import {links} from "../components/guide/navigation";
 ---
-<!doctype html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="description" content={description}/><title>{title} · PahamHitung</title><BrandMetadata /></head><body>
-<a class="skip-link" href="#main">Lewati ke isi</a>
-<header class:list={["site-header",{"site-header--learning":learning}]}><Brand compact={learning} tagline={!learning} />{learning?<nav aria-label="Navigasi utama"><a href="/belajar">Semua materi</a><a href="/contoh" aria-current={path.startsWith('/contoh')?'page':undefined}>Contoh</a><a href="/kalkulator" aria-current={path==='/kalkulator'?'page':undefined}>Kalkulator</a><a href="/progres">Catatan</a></nav>:<><nav aria-label="Navigasi utama"><a href="/belajar" aria-current={path.startsWith('/belajar')?'page':undefined}>Belajar</a><a href="/cpa" aria-current={path.startsWith('/cpa')?'page':undefined}>CPA</a><a href="/contoh" aria-current={path.startsWith('/contoh')?'page':undefined}>Contoh</a><a href="/kalkulator" aria-current={path==='/kalkulator'?'page':undefined}>Kalkulator</a><a href="/progres" aria-current={path==='/progres'?'page':undefined}>Catatan</a><a href="/panduan" aria-current={path==='/panduan'?'page':undefined}>Panduan</a></nav><div class="account-nav"><AccountNav client:load/></div></>}</header>
-<main id="main" class:list={["app-main",{"app-main--learning":learning}]}><slot/></main>
-<footer class:list={["site-footer",{"site-footer--learning":learning}]}><div class="site-footer__inner"><p class="site-footer__brand">PahamHitung</p><p>Pelan-pelan. Lihat, coba, lalu jelaskan.</p><div><span>Materi umum SD</span><a href="/lab">Lab penjumlahan</a><a href="/privasi">Privasi</a></div></div></footer>
-<noscript><p class="no-script">Aktifkan JavaScript untuk login dan latihan interaktif. Materi konsep dan panduan tetap dapat dibaca.</p></noscript>
-</body></html>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta name="description" content={description}/>
+    <title>{title} · PahamHitung</title>
+    <BrandMetadata />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke isi</a>
+    <header class:list={["site-header","school-header",{"site-header--learning":learning}]}>
+      <Brand compact tagline={false}/>
+      <nav aria-label="Navigasi utama">
+        {links.map(([href,icon,name])=>
+          <a href={href} aria-current={path===href?"page":path.startsWith(href+"/")?"location":undefined}>
+            <Icon name={icon}/><span>{name}</span>
+          </a>)}
+      </nav>
+      {learning ? <a href="/" class="return-home"><Icon name="home" size={21}/>Beranda</a> :
+        <div class="account-nav"><AccountNav client:load/></div>}
+    </header>
+    <main id="main" class:list={["app-main",{"app-main--learning":learning}]}><slot/></main>
+    <footer class:list={["site-footer",{"site-footer--learning":learning}]}>
+      <div class="site-footer__inner">
+        <p class="site-footer__brand">PahamHitung</p>
+        <div>
+          <a href="/"><Icon name="home" size={21}/>Beranda</a><a href="/lab"><Icon name="play" size={21}/>Lab penjumlahan</a>
+          <a href="/panduan"><Icon name="family" size={21}/>Panduan pendamping</a><a href="/privasi"><Icon name="lock" size={21}/>Privasi</a>
+        </div>
+      </div>
+    </footer>
+    <noscript><p class="no-script">Aktifkan JavaScript untuk suara, akun, dan latihan interaktif. Materi dan contoh tetap bisa dibaca.</p></noscript>
+  </body>
+</html>

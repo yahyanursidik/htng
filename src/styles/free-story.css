@@ -1,0 +1,186 @@
+.solo-finish .free-start {
+  width: 100%;
+  padding-inline: 9px;
+  font-size: 1.12rem;
+}
+.free-page .solo-heading {
+  font-size: clamp(1.1rem, 5.65cqi, 1.42rem);
+  text-wrap: balance;
+  text-align: left;
+}
+.free-picture,
+.free-replay,
+.free-solution {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  width: 100%;
+}
+.free-picture .solo-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.free-page .open-picture .free-picture {
+  padding-block: 9px 6px;
+}
+.free-page .tale-caption {
+  font-size: clamp(1rem, 4.9cqi, 1.18rem);
+}
+.free-page .tale-ending {
+  font-size: 1rem;
+}
+.free-page .open-record .pair-stage {
+  max-width: 112px;
+}
+.free-page .free-replay .pair-stage {
+  max-width: 239px;
+}
+.free-page .free-replay button,
+.free-page .free-view {
+  min-height: 44px;
+  justify-self: center;
+  font-size: 1rem;
+  gap: 7px;
+  padding: 5px 12px;
+}
+.free-page .open-tools > span {
+  padding-inline-start: 0;
+}
+.free-page .open-tools {
+  gap: 5px;
+}
+body .free-page .open-tools .free-type[aria-expanded="true"] {
+  background: #ffe392;
+  border-color: #835410;
+}
+.free-page .free-right,
+.free-miss,
+.free-work,
+.free-miss > *,
+.free-right strong {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+  font-weight: 900;
+  font-size: clamp(1rem, 5cqi, 1.19rem);
+}
+.free-page .free-right,
+.free-work,
+.free-miss {
+  background: #dbf7e3;
+  color: #125932;
+  border-radius: 14px;
+  padding: 8px;
+}
+.free-page .free-right strong,
+.free-miss strong {
+  font-size: 1.28em;
+}
+.free-page .free-miss {
+  background: #fff1cc;
+  color: #754006;
+}
+.free-page .free-work {
+  background: #eaf6ff;
+  color: #123e60;
+}
+.free-page .free-work span {
+  min-width: 0;
+  white-space: pre-wrap;
+}
+.free-page .free-solution > * {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.free-page .free-solution .why-card {
+  margin: 0;
+}
+.free-page
+  .free-picture:is([data-topic="menghitung"], [data-topic="mengurangi"], [data-topic="menjumlah"])
+  .ink-dot
+  circle {
+  fill: none;
+}
+.free-page
+  .free-picture:is([data-topic="menghitung"], [data-topic="mengurangi"], [data-topic="menjumlah"])
+  .ink-dot
+  circle:last-child {
+  display: none;
+}
+.free-page
+  .free-picture:is(
+    [data-topic="desimal"],
+    [data-topic="bilangan-negatif"],
+    [data-topic="volume"],
+    [data-topic="nilai-tempat"]
+  )
+  .ink-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.72);
+}
+@container (max-width:18rem) {
+  .free-page .open-tools > span {
+    font-size: 0.92rem;
+    gap: 3px;
+  }
+}
+@media (max-height: 690px) {
+  .free-page .open-picture .free-picture {
+    padding-block: 5px;
+    gap: 4px;
+  }
+  .free-page .tale-caption {
+    font-size: 0.95rem;
+    line-height: 1.12;
+  }
+  .free-page .free-picture .pair-stage {
+    max-width: 243px;
+  }
+  .free-page .open-record .pair-stage {
+    max-width: 88px;
+  }
+  .free-page .free-replay .pair-stage {
+    max-width: 180px;
+  }
+  .free-page .free-solution {
+    gap: 5px;
+  }
+  .free-page .open-picture {
+    padding-bottom: 5px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .free-page .free-drift {
+    animation: free-breathe 1s ease-in-out 2;
+  }
+  .free-page .free-focus {
+    animation: free-focus 1.15s ease-out 2;
+  }
+  @keyframes free-breathe {
+    50% {
+      opacity: 0.48;
+    }
+  }
+  @keyframes free-focus {
+    from {
+      stroke-dashoffset: 52;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

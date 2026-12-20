@@ -1,0 +1,17 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import TablePlay from "../../components/tables/TablePlay";
+import {keys,operations} from "../../learning/tables/engine";
+export function getStaticPaths(){
+  return keys.map(op=>({params:{operasi:operations[op].path.split("/")[2]},props:{op}}));
+}
+const {op}=Astro.props;
+const name=operations[op].name.toLowerCase();
+---
+<AppLayout title={`Tabel ${name}`} description={`Belajar ${name} dengan tabel angka, gambar apel, suara, dan latihan untuk anak SD.`} learning>
+  <TablePlay op={op} client:load/>
+  <noscript>
+    <style is:inline>.table-interactive, .table-heading .voice-guide, .print-tables {display:none !important;}</style>
+    <p>Buka tabel lengkap untuk melihat semua hitungan. Aktifkan JavaScript untuk bermain dengan apel.</p>
+  </noscript>
+</AppLayout>

@@ -1,3 +1,11 @@
+import {LabSteps} from "../../guide/LabPictures";
+import {MatchHand} from "../../guide/StepCoach";
+import {LabRepair} from "../../guide/LabRepair";
+import NumberRepair from "../../guide/NumberRepair";
+import {LabEnd,LabHint} from "../../guide/LabPictures";
+import {Hand} from "../../orchard/OrchardArt";
+import Icon from "../../guide/Icon";
+import LabVoice from "../../guide/LabVoice";
 import type {
   NumberLineInputMethod,
   NumberLineIntent,
@@ -10,7 +18,6 @@ export interface NumberLineProps {
   problem: NumberLineProblem;
   state: NumberLineViewState;
   dispatch(intent: NumberLineIntent): void;
-  onRepeatInstruction?(): void;
 }
 
 function eventInputMethod(event: MouseEvent): NumberLineInputMethod {
@@ -24,7 +31,7 @@ function makeWorkedJumps(problem: NumberLineProblem) {
   }));
 }
 
-export function NumberLine({ problem, state, dispatch, onRepeatInstruction }: NumberLineProps) {
+export function NumberLine({ problem, state, dispatch }: NumberLineProps) {
   const [a, b] = problem.addends;
   const hintLevel = state.activeHint?.level ?? 0;
   const shownJumps = hintLevel === 5 ? makeWorkedJumps(problem) : state.jumps;
@@ -38,18 +45,12 @@ export function NumberLine({ problem, state, dispatch, onRepeatInstruction }: Nu
     <section class="number-line-activity" aria-labelledby="number-line-prompt">
       <header class="number-line-activity__header">
         <h1 id="number-line-prompt">{problem.prompt}</h1>
-        <button
-          type="button"
-          class="number-line__text-action"
-          onClick={onRepeatInstruction}
-          aria-label="Ulangi instruksi dengan suara"
-        >
-          Ulangi instruksi
-        </button>
+        <LabVoice announcement={state.announcement} text={problem.prompt} label="Ulangi instruksi" accessibleLabel="Ulangi instruksi dengan suara"/>
       </header>
 
+      <div class="lab-sign" aria-hidden="true">{a} + {b} = {state.selectedAnswer??"?"}</div>
       <fieldset class="number-line__start-choice" disabled={state.complete}>
-        <legend>Pilih tempat mulai</legend>
+        <legend><Icon name="touch" size={20}/> Pilih tempat mulai</legend>
         <div class="number-line__start-options">
           <label class="number-line__start-option">
             <input
@@ -83,12 +84,12 @@ export function NumberLine({ problem, state, dispatch, onRepeatInstruction }: Nu
         <ol class="number-line__ticks" aria-hidden="true">
           {Array.from({ length: 11 }, (_, value) => {
             const isLandmark = value === 0 || value === 5 || value === 10;
-            const isStart = state.start === value;
+            const isStart = (hintLevel===5 ? problem.startValue : state.start) === value;
+            const retry = state.status==="incorrect" && state.selectedAnswer===value;
             const isCurrent = state.currentValue === value;
             return (
-              <li class={`number-line__tick ${isLandmark ? "number-line__tick--landmark" : ""}`} key={value}>
-                {isStart && <span class="number-line__marker number-line__marker--start">mulai</span>}
-                {isCurrent && !state.complete && <span class="number-line__marker number-line__marker--current">di sini</span>}
+              <li class={`number-line__tick ${isLandmark ? "number-line__tick--landmark" : ""}`} key={value}
+                data-start={isStart} data-here={isCurrent} data-retry={retry}>
                 <span class="number-line__tick-mark" />
                 <span class="number-line__number">{value}</span>
               </li>
@@ -116,10 +117,10 @@ export function NumberLine({ problem, state, dispatch, onRepeatInstruction }: Nu
           <p>Setiap lompatan maju satu angka.</p>
           <button
             type="button"
-            class="number-line__primary-action"
+            class="number-line__primary-action" data-invite="true"
             onClick={(event) => dispatch({ type: "add-unit-jump", input: eventInputMethod(event) })}
           >
-            Lompat maju satu
+            <Icon name="next" size={21}/> Lompat maju satu<Hand/>
           </button>
         </div>
       )}
@@ -127,10 +128,11 @@ export function NumberLine({ problem, state, dispatch, onRepeatInstruction }: Nu
       {answerReady && !state.complete && (
         <div class="number-line__answer-area">
           <fieldset class="number-line__answer-choices" role="radiogroup">
-            <legend>Kamu tiba di angka berapa?</legend>
+            <legend><Icon name="touch" size={20}/> Kamu tiba di angka berapa?</legend>
+            {state.status==="incorrect" && <LabSteps level={state.attempts} a={a} b={b} method="count-on" start={state.start}/>}
             <div class="number-line__answer-grid">
               {problem.answerOptions.map((value) => (
-                <label class="number-line__answer-choice" key={value}>
+                <label class="number-line__answer-choice" key={value} data-coach-match={state.status==="incorrect"&&state.attempts>=2&&value===a+b||undefined}>
                   <input
                     type="radio"
                     name="number-line-total"
@@ -139,6 +141,7 @@ export function NumberLine({ problem, state, dispatch, onRepeatInstruction }: Nu
                     onChange={() => dispatch({ type: "select-answer", value })}
                   />
                   <span>{value}</span>
+                  {state.status==="incorrect"&&state.attempts>=2&&value===a+b&&<MatchHand/>}
                 </label>
               ))}
             </div>
@@ -149,14 +152,19 @@ export function NumberLine({ problem, state, dispatch, onRepeatInstruction }: Nu
             data-state={state.status === "incorrect" ? "error" : "default"}
             onClick={() => dispatch({ type: "submit-answer" })}
           >
-            Cek jawaban
+            <Icon name="check" size={21}/> Cek jawaban
           </button>
         </div>
       )}
 
+      {state.status==="incorrect" && state.selectedAnswer!==undefined && (
+        <LabRepair level={state.attempts} field=".number-line__answer-choices">
+          <NumberRepair value={state.selectedAnswer} expected={a+b} scene={{topic:"number-line",values:[state.start??a,b]}}/>
+        </LabRepair>
+      )}
       {state.feedback && (
         <p class="number-line__feedback" data-tone={state.feedback.tone} role={state.feedback.tone === "correct" ? "status" : undefined}>
-          {state.feedback.message}
+          <Icon name={state.feedback.tone==="correct"?"check":"repeat"} size={22}/> {state.feedback.message}
         </p>
       )}
 
@@ -165,17 +173,18 @@ export function NumberLine({ problem, state, dispatch, onRepeatInstruction }: Nu
           {state.activeHint && (
             <aside class="number-line__hint-panel" aria-labelledby="number-line-hint-title">
               <h2 id="number-line-hint-title">Petunjuk {state.activeHint.level}</h2>
-              <p>{state.activeHint.content}</p>
+              <LabHint a={a} b={b} level={state.activeHint.level}/><p>{state.activeHint.content}</p>
             </aside>
           )}
           {state.revealedHintLevels.length < 5 && (
             <button type="button" class="number-line__text-action" onClick={() => dispatch({ type: "request-hint" })}>
-              {state.revealedHintLevels.length === 0 ? "Petunjuk" : "Petunjuk berikutnya"}
+              <Icon name="hint" size={21}/> {state.revealedHintLevels.length === 0 ? "Petunjuk" : "Petunjuk berikutnya"}
             </button>
           )}
         </div>
       )}
 
+      {state.complete&&<LabEnd activity="A9" a={a} b={b} method="count-on" start={state.start}/>}
       <p class="sr-only" aria-live="polite" aria-atomic="true">{state.announcement}</p>
       <p class="sr-only">Strategi tujuan: mulai dari {a}, lalu lompat maju {b} kali.</p>
     </section>

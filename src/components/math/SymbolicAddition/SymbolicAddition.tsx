@@ -1,3 +1,10 @@
+import {LabSteps} from "../../guide/LabPictures";
+import {MatchHand} from "../../guide/StepCoach";
+import {LabRepair} from "../../guide/LabRepair";
+import NumberRepair from "../../guide/NumberRepair";
+import {LabEnd,LabHint} from "../../guide/LabPictures";
+import Icon from "../../guide/Icon";
+import LabVoice from "../../guide/LabVoice";
 import { createSymbolicAdditionBridge } from "../../../learning/addition/symbolic-addition-generator";
 import type {
   SymbolicAdditionInputMethod,
@@ -11,7 +18,6 @@ export interface SymbolicAdditionProps {
   problem: SymbolicAdditionProblem;
   state: SymbolicAdditionViewState;
   dispatch(intent: SymbolicAdditionIntent): void;
-  onRepeatInstruction?(): void;
 }
 
 const numberWords = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh"];
@@ -20,7 +26,7 @@ function inputMethod(event: MouseEvent): SymbolicAdditionInputMethod {
   return event.detail === 0 ? "keyboard" : "pointer";
 }
 
-export function SymbolicAddition({ problem, state, dispatch, onRepeatInstruction }: SymbolicAdditionProps) {
+export function SymbolicAddition({ problem, state, dispatch }: SymbolicAdditionProps) {
   const [a, b] = problem.addends;
   const showBridge = problem.scaffold !== "symbolic-first" || state.bridgeRevealed;
   const bridge = problem.bridge ?? createSymbolicAdditionBridge(a, b);
@@ -32,14 +38,7 @@ export function SymbolicAddition({ problem, state, dispatch, onRepeatInstruction
     <section class="symbolic-addition-activity" aria-labelledby="symbolic-addition-prompt">
       <header class="symbolic-addition-activity__header">
         <h1 id="symbolic-addition-prompt">{problem.prompt}</h1>
-        <button
-          type="button"
-          class="symbolic-addition__text-action"
-          onClick={onRepeatInstruction}
-          aria-label="Ulangi instruksi dengan suara"
-        >
-          Ulangi instruksi
-        </button>
+        <LabVoice announcement={state.announcement} text={problem.prompt} label="Ulangi instruksi" accessibleLabel="Ulangi instruksi dengan suara"/>
       </header>
 
       <div class="symbolic-addition__equation" role="img" aria-label={equationLabel}>
@@ -55,7 +54,7 @@ export function SymbolicAddition({ problem, state, dispatch, onRepeatInstruction
       {showBridge && (
         <div class={`symbolic-addition__bridge ${compact ? "symbolic-addition__bridge--compact" : ""}`} role="img" aria-label={`Garis bilangan: mulai dari ${bridge.start}, maju ${bridge.jumps.length} kali, berhenti di ${bridge.landing}.`}>
           {!compact && <p class="symbolic-addition__bridge-title">Baca garisnya: mulai, maju, lalu berhenti.</p>}
-          <div class="symbolic-addition__bridge-track" aria-hidden="true" />
+          <div class="symbolic-addition__bridge-scale">
           <ol class="symbolic-addition__bridge-ticks" aria-hidden="true">
             {Array.from({ length: 11 }, (_, value) => (
               <li class={`symbolic-addition__bridge-tick ${value === 0 || value === 5 || value === 10 ? "symbolic-addition__bridge-tick--landmark" : ""}`} key={value}>
@@ -77,16 +76,18 @@ export function SymbolicAddition({ problem, state, dispatch, onRepeatInstruction
               </span>
             ))}
           </div>
+          </div>
         </div>
       )}
 
       {!state.complete && (
         <div class="symbolic-addition__answer-area">
           <fieldset class="symbolic-addition__answer-choices" role="radiogroup">
-            <legend>Lengkapi hasilnya</legend>
+            <legend><Icon name="touch" size={20}/> Lengkapi hasilnya</legend>
+            {state.status==="incorrect" && <LabSteps level={state.attempts} a={a} b={b} method="count-on" start={bridge.start}/>}
             <div class="symbolic-addition__answer-grid">
               {problem.answerOptions.map((value) => (
-                <label class="symbolic-addition__answer-choice" key={value}>
+                <label class="symbolic-addition__answer-choice" key={value} data-coach-match={state.status==="incorrect"&&state.attempts>=2&&value===a+b||undefined}>
                   <input
                     type="radio"
                     name="symbolic-addition-result"
@@ -95,6 +96,7 @@ export function SymbolicAddition({ problem, state, dispatch, onRepeatInstruction
                     onClick={(event) => dispatch({ type: "select-result", value, input: inputMethod(event) })}
                   />
                   <span>{value}</span>
+                  {state.status==="incorrect"&&state.attempts>=2&&value===a+b&&<MatchHand/>}
                 </label>
               ))}
             </div>
@@ -105,14 +107,19 @@ export function SymbolicAddition({ problem, state, dispatch, onRepeatInstruction
             data-state={state.status === "incorrect" ? "error" : "default"}
             onClick={() => dispatch({ type: "submit-result" })}
           >
-            Cek jawaban
+            <Icon name="check" size={21}/> Cek jawaban
           </button>
         </div>
       )}
 
+      {state.status==="incorrect" && state.selectedResult!==undefined && (
+        <LabRepair level={state.attempts} field=".symbolic-addition__answer-choices">
+          <NumberRepair value={state.selectedResult} expected={a+b} scene={{topic:"menjumlah",values:[a,b]}}/>
+        </LabRepair>
+      )}
       {state.feedback && (
         <p class="symbolic-addition__feedback" data-tone={state.feedback.tone} role={state.feedback.tone === "correct" ? "status" : undefined}>
-          {state.feedback.message}
+          <Icon name={state.feedback.tone==="correct"?"check":"repeat"} size={22}/> {state.feedback.message}
         </p>
       )}
 
@@ -121,17 +128,18 @@ export function SymbolicAddition({ problem, state, dispatch, onRepeatInstruction
           {state.activeHint && (
             <aside class="symbolic-addition__hint-panel" aria-labelledby="symbolic-addition-hint-title">
               <h2 id="symbolic-addition-hint-title">Petunjuk {state.activeHint.level}</h2>
-              <p>{state.activeHint.content}</p>
+              <LabHint a={a} b={b} level={state.activeHint.level}/><p>{state.activeHint.content}</p>
             </aside>
           )}
           {state.revealedHintLevels.length < 5 && (
             <button type="button" class="symbolic-addition__text-action" onClick={() => dispatch({ type: "request-hint" })}>
-              {state.revealedHintLevels.length === 0 ? "Petunjuk" : "Petunjuk berikutnya"}
+              <Icon name="hint" size={21}/> {state.revealedHintLevels.length === 0 ? "Petunjuk" : "Petunjuk berikutnya"}
             </button>
           )}
         </div>
       )}
 
+      {state.complete&&<LabEnd activity="A10" a={a} b={b} method="count-on" start={bridge.start}/>}
       <p class="sr-only" aria-live="polite" aria-atomic="true">{state.announcement}</p>
     </section>
   );

@@ -1,9 +1,44 @@
 ---
 import Brand from "./Brand.astro";
+import Icon from "./guide/Icon";
+import {links} from "./guide/navigation";
 ---
-<nav class="lab-navigation" aria-label="Kembali dari lab"><Brand compact tagline={false} /><a href="/lab">← Semua lab</a><a href="/belajar">Materi kelas 1–6</a><a href="/contoh">Contoh visual</a><a href="/kalkulator">Kalkulator</a></nav>
+<nav class="lab-navigation" aria-label="Kembali dari lab">
+  <Brand compact tagline={false}/>
+  <a class="back" href="/lab"><Icon name="back" size={20}/>Semua lab</a>
+  <div>
+    {links.map(([href,icon,label])=><a href={href}><Icon name={icon}/>{label}</a>)}
+  </div>
+</nav>
 <style>
-  .lab-navigation { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; margin-block-end: var(--space-lg); }
-  .lab-navigation a { display: inline-flex; align-items: center; min-height: 3rem; color: var(--color-group-a-deep); text-underline-offset: .2em; white-space: nowrap; }
-  .lab-navigation a:focus-visible { outline: var(--rule-frame) solid var(--color-focus); outline-offset: 3px; }
+  :global(.activity-page :is(.transfer__equation,.explain-strategy__equation,.story-problem__story,.symbolic-addition__equation)) {background:#eef8ff;padding:.85rem;border-radius:1rem;color:#143c5d;}
+  :global(.activity-page .story-problem__story) {background:#fff5da;padding:1rem 1.25rem;}
+  :global(.activity-page .story-problem__story p) {margin:.25rem 0;}
+  :global(.activity-page .story-problem__story p:last-child) {font-weight:750;}
+  :global(.activity-page .reason-read label:has(:checked)) {background:#e4f5ff;box-shadow:inset 4px 0 #0867ae;}
+  :global(.activity-page .reason-read label:focus-within) {outline:3px solid var(--color-focus);outline-offset:3px;}
+  :global(.activity-page .reason-read label) {cursor:pointer;min-height:3rem;padding:.65rem .5rem;}
+  :global(.activity-page .reason-read label:hover) {background:#fff5da;}
+  :global(.activity-page) {padding-block-start:.45rem;color:#354e63;}
+  .lab-navigation {display:flex;align-items:center;gap:.25rem .5rem;flex-wrap:wrap;margin-block-end:1.5rem;justify-content:space-between;padding-bottom:.45rem;border-bottom:2px solid #dce8ee;container-type:inline-size;}
+  .lab-navigation div {display:grid;grid-template-columns:1fr 1.08fr 1fr minmax(44px,.85fr) 1.32fr 1fr;flex:1 1 37rem;gap:.2rem;}
+  .lab-navigation a {display:inline-flex;align-items:center;justify-content:center;gap:.2rem;min-height:3rem;flex-direction:column;color:#354e63;text-decoration:none;font:850 clamp(.75rem,3.23vw,1rem)/1.2 var(--font-display);border-radius:.6rem;min-width:0;overflow-wrap:anywhere;}
+  .lab-navigation .back {font-size:1rem;flex-direction:row;color:#09649e;}
+  .lab-navigation a:hover {background:#eef8ff;}
+  .lab-navigation a:focus-visible {outline:3px solid var(--color-focus);outline-offset:3px;}
+  :global(.activity-page .reason-read) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center;}
+  :global(.activity-page fieldset) {min-width:0;}
+  :global(.activity-page .reason-read label) {overflow-wrap:anywhere;}
+  @container (17.6rem <= width < 21rem) {
+    .lab-navigation div {grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @container (width < 17.6rem) {
+    .lab-navigation div {grid-template-columns:repeat(2,minmax(0,1fr));}
+
+  }
+  @media(min-width:67rem) {
+    .lab-navigation .back {order:3;}
+    .lab-navigation div {flex-basis:auto;}
+    .lab-navigation a {flex-direction:row;gap:.3rem;}
+  }
 </style>

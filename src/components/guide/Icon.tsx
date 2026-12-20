@@ -1,0 +1,41 @@
+const paths = {
+  search: <><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10a3 3 0 0 1 3-3"/></>,
+  pencil: <><path d="m3 16-1 6 6-1L21 8q2-2 0-4l-1-1q-2-2-4 0ZM13 6l5 5M3 16l5 5"/></>,
+  undo: <path d="M9 4 3 10l6 6M4 10h10a7 7 0 0 1 7 7v3"/>,
+  stamp: <><circle cx="8" cy="8" r="5" fill="#7bd4ff"/><path d="M15 8h6m-3-3v6M4 19h16" /></>,
+  keyboard: <><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></>,
+  shuffle: <path d="M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/>,
+  pair: <><rect x="2" y="7" width="15" height="14" rx="2"/><path d="M7 4V3h13a2 2 0 0 1 2 2v11h-2M3 18l4-5 3 3 3-4 4 5"/><circle cx="7" cy="10.5" r=".8"/></>,
+  skip: <path d="m4 5 10 7-10 7zM19 5v14"/>,
+  lock: <><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></>,
+  family: <><circle cx="9" cy="7" r="4"/><circle cx="18" cy="11" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 16c4-1 6 1 6 5"/></>,
+  plus: <path d="M5 12h14M12 5v14"/>,
+  minus: <path d="M5 12h14"/>,
+  erase: <><path d="M3 15 15 3l7 7-11 11H8zM7 11l9 9M9 21h12"/></>,
+  book: <><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1Z"/><path d="M12 6v14M5 9h3m-3 4h3m8-4h3m-3 4h3"/></>,
+  watch: <path d="M6 4v16l14-8Z" fill="currentColor"/>,
+  pause: <path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>,
+  question: <><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3Q12 12 12 14m0 3v.1"/></>,
+  play: <><path d="m12 2 9 5-9 5-9-5zM3 7v10l9 5 9-5V7m-9 5v10M8 4.3l8.8 5"/><path d="M7 13v2m10 0v2"/></>,
+  picture: <><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9.5" r="1.6"/><path d="m3 18 4-4 3 3 6-7 6 7"/></>,
+  table: <><rect x="2.5" y="3" width="19" height="18" rx="3"/><path d="M3 9h18M9 3v18m6-12v12M3 15h18"/><path d="M5 6h2M12 12h.1M18 18h.1"/></>,
+  download: <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>,
+  print: <><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6Z M17 11.5h1"/></>,
+  calculator: <><rect x="4" y="2" width="16" height="20" rx="3"/><rect x="8" y="5.5" width="8" height="3.5" rx=".5"/><path d="M8 13h.1m3.9 0h.1M16 13v5m-8 0h.1m3.9 0h.1"/></>,
+  notes: <><rect x="4" y="4" width="16" height="18" rx="3"/><path d="M8 2v4m8-4v4M9 17v-3m3 3v-6m3 6v-4"/></>,
+  sound: <><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></>,
+  stop: <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>,
+  repeat: <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>,
+  next: <path d="M5 12h14m-6-6 6 6-6 6"/>,
+  check: <path d="m4 12 5 5L20 6"/>,
+  back: <path d="M19 12H5m6-6-6 6 6 6"/>,
+  eye: <><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></>,
+  hint: <><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8zm1 4h4M9 9q0-3 3-3"/></>,
+  home: <path d="m2 11 10-9 10 9m-18-1v11h6v-7h4v7h6V10"/>,
+  touch: <><path d="M9 13V6a2 2 0 1 1 4 0v5q2-2 3 0 2-1 3 1 3 0 2 4l-2 6H9L3 15q-1-3 2-3l4 3Z"/><path d="M4 4 2 3m4-1L5 1m13 3 2-2"/></>,
+};
+export type SymbolName = keyof typeof paths;
+export default function Icon({name, size=24}:{name:SymbolName;size?:number}) {
+  return <svg aria-hidden="true" focusable="false" class="guide-icon" width={size} height={size} viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">{paths[name]}</svg>;
+}
