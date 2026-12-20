@@ -35,5 +35,5 @@ const definitions: [number, string, string, string, string, string, string, stri
   [6,"median","Menemukan nilai tengah","Data","Mengurutkan data sebelum menentukan median.","Median adalah nilai di tengah data yang sudah diurutkan. Bukan otomatis data yang ditulis di tengah.","Tulis lima bilangan pada kartu, urutkan, lalu temukan kartu tengah.","diagram"],
 ];
 export const lessons: Lesson[] = definitions.map(([grade,id,title,domain,objective,concept,offline,prerequisite]) => ({grade,id,title,domain,objective,concept,offline,prerequisite}));
-export const gradeDescriptions = ["Benda, bilangan, dan bentuk", "Nilai tempat dan ukuran", "Kelompok, bagian, dan data", "Hubungan bilangan dan bangun", "Pecahan, ruang, dan rata-rata", "Hubungan, operasi, dan keputusan"];
+export const gradeDescriptions = ["Menghitung dan mengenal bentuk", "Puluhan, jam, dan panjang", "Kali, bagi, dan pecahan", "Luas, sudut, dan satuan", "Persen, volume, dan rata-rata", "Perbandingan, diskon, dan data"];
 export function getLesson(id: string): Lesson { const lesson = lessons.find(l => l.id === id); if (!lesson) throw new Error("Materi tidak ditemukan."); return lesson; }

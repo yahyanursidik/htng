@@ -37,15 +37,15 @@ export function generateVisualQuestion(example:Example, seed:number):VisualQuest
   const q=generateQuestion(entry.concept,seed); const [a=0,b=0,c=0]=q.model.values;
   const noun=lower(entry.theme); let panels:Panel[]=[];
   let concrete=`Siapkan ${theme.concrete}. Tunjuk setiap benda satu kali; gambar di layar mewakili benda itu.`;
-  let bridge='Satu gambar mewakili satu benda. Tanda centang hanya membantu menandai yang sudah dihitung; banyaknya tidak berubah.';
+  let bridge='Satu gambar berarti satu benda. Tandai tiap gambar sekali saat menghitung.';
   let first='Amati kelompok dan bilangan yang diketahui.'; let second=q.hints[1]!;
   let transfer=`Coba konsep yang sama dengan tutup botol atau kartu. Jelaskan mengapa caranya tetap sama.`;
   let divisionGroups:number|undefined;
   switch(entry.concept) {
     case 'menghitung': panels=[{label:'Kelompok',count:a}]; q.prompt=`Berapa banyak ${noun} dalam gambar?`; first='Mulai dari satu benda, bukan dari nama kelompok.'; second='Tunjuk setiap gambar satu kali. Bilangan terakhir menunjukkan banyaknya.'; break;
     case 'menjumlah': panels=[{label:'Awal',count:a},{label:'Datang',count:b}]; q.prompt=`Ada ${a} ${noun}, lalu datang ${b} lagi. Berapa semuanya?`; concrete=`Letakkan ${a} ${theme.concrete}, lalu tambahkan ${b} lagi tanpa mengambil benda awal.`; first=`Pertahankan ${a} benda awal.`; second=`Hitung lanjut ${b} kali dari ${a}, atau gabungkan kedua kelompok.`; break;
-    case 'mengurangi': panels=[{label:'Awal; yang diambil dicoret',count:a,removed:b}]; q.prompt=`Ada ${a} ${noun}. ${b} diambil. Berapa yang tersisa?`; concrete=`Siapkan ${a} ${theme.concrete}. Pindahkan ${b} ke tempat terpisah; hitung yang masih di tempat awal.`; bridge=`Coretan menunjukkan ${b} benda diambil dari ${a} benda awal, bukan kelompok tambahan.`; first=`Mulai dengan ${a}, bukan ${a+b}.`; second=`Abaikan ${b} gambar yang dicoret saat menghitung sisa.`; break;
-    case 'membandingkan': panels=[{label:'Pertama',count:a},{label:'Kedua',count:b}]; q.prompt=`Kelompok kedua memiliki berapa ${noun} lebih banyak daripada kelompok pertama?`; concrete='Buat dua baris kartu. Pasangkan satu kartu pertama dengan satu kartu kedua.'; first=`Pasangkan ${a} dengan ${a} dari kelompok kedua.`; second='Hitung hanya gambar yang tidak mendapat pasangan.'; break;
+    case 'mengurangi': panels=[{label:'Awal; yang diambil dicoret',count:a,removed:b}]; q.prompt=`Ada ${a} ${noun}. ${b} diambil. Berapa yang tersisa?`; concrete=`Siapkan ${a} ${theme.concrete}. Pindahkan ${b} ke tempat terpisah; hitung yang masih di tempat awal.`; bridge=`Dari ${a} benda awal, ${b} dicoret. Hitung sisanya.`; first=`Mulai dengan ${a}, bukan ${a+b}.`; second=`Abaikan ${b} gambar yang dicoret saat menghitung sisa.`; break;
+    case 'membandingkan': panels=[{label:'Pertama',count:a},{label:'Kedua',count:b}]; q.prompt=`Kelompok kedua memiliki berapa ${noun} lebih banyak daripada kelompok pertama?`; concrete='Buat dua baris kartu. Pasangkan satu kartu pertama dengan satu kartu kedua.'; bridge='Dalam satu pasangan, gambar atas dari kelompok pertama dan gambar bawah dari kelompok kedua. Hitung yang tersisa di kelompok kedua.'; first=`Pasangkan ${a} dengan ${a} dari kelompok kedua.`; second='Hitung hanya gambar yang tidak mendapat pasangan.'; break;
     case 'nilai-tempat': panels=[...Array.from({length:a},(_,i)=>({label:`Puluhan ${i+1}`,count:10})),{label:'Satuan lepas',count:b}]; q.prompt=`Ada ${a} kelompok berisi 10 ${noun} dan ${b} ${noun} lepas. Berapa semuanya?`; concrete='Kumpulkan kartu dalam ikatan berisi tepat sepuluh. Sisakan kartu lepas; jangan hitung satu ikatan sebagai satu benda.'; first=`${a} puluhan = ${a} × 10 = ${a*10}.`; second=`Tambahkan ${b} satuan lepas: ${a*10} + ${b}.`; break;
     case 'perkalian': panels=Array.from({length:a},(_,i)=>({label:`Kelompok ${i+1}`,count:b})); q.prompt=`Ada ${a} kelompok ${noun}. Tiap kelompok berisi ${b}. Berapa semuanya?`; concrete=`Susun ${a} kelompok kartu dengan ${b} kartu di setiap kelompok.`; first=`Pastikan semua ${a} kelompok berisi ${b} benda.`; second=`Jumlahkan ${Array(a).fill(b).join(' + ')}; ini sama dengan ${a} × ${b}.`; break;
     case 'pembagian': divisionGroups=a/q.expected; panels=Array.from({length:divisionGroups},(_,i)=>({label:`Kelompok ${i+1}`,count:q.expected})); q.prompt=`Bagikan ${a} ${noun} sama banyak ke ${divisionGroups} kelompok. Berapa isi setiap kelompok?`; concrete=`Bagikan ${a} kartu bergambar ${noun} satu per satu, bergiliran ke ${divisionGroups} tempat. Jangan menambah atau membuang kartu.`; first=`Jumlah awal ${a}; ada ${divisionGroups} kelompok.`; second='Bagikan bergiliran sampai tidak ada yang tersisa. Bandingkan isi setiap kelompok.'; break;
@@ -53,11 +53,11 @@ export function generateVisualQuestion(example:Example, seed:number):VisualQuest
       panels=[{label:'Satu utuh',count:a,denominator:b}];
       if(entry.concept==='pecahan-senilai') panels.push({label:'Utuh yang sama, bagian lebih kecil',count:a*2,denominator:b*2});
       const whole=entry.theme==='semangka'?'satu penampang semangka':'satu papan bergambar '+noun;
-      bridge=`Seluruh bidang mewakili ${whole}. Garis membaginya menjadi bagian sama besar; arsiran dan tanda / menandai bagian dipilih. Bukan ${b} benda utuh.`;
+      bridge=`Ini ${whole}. ${entry.theme==="semangka"?"Tiap potong yang dipilih berwarna merah dan berbiji.":"Bagian yang dipilih berwarna biru dan bergaris."}${entry.concept==="pecahan-senilai"?" Banyak bagian berubah, luas warna tetap.":""}`;
       concrete=`Gambar ${whole} di kertas. Bagi bidang menjadi ${b} bagian sama besar dan arsir ${a} bagian. Gunakan kertas; tidak perlu pisau atau memotong benda nyata.`;
       first=`Satu utuh dibagi menjadi ${b} bagian sama besar; ${a} dipilih.`;
       second=entry.concept==='pecahan-senilai'?`Bagi setiap bagian menjadi dua: ${a}/${b} = ${a*2}/${b*2}. Luas yang dipilih tetap sama.`:entry.concept==='desimal'?`${a} persepuluh = ${a}/10. Tulis sebagai ${String(a/10).replace('.',',')}.`:`Pembilang menghitung bagian dipilih (${a}), penyebut menghitung seluruh bagian (${b}).`;
-      q.prompt=entry.concept==='pecahan-senilai'?`Isi pecahan yang menunjukkan luas sama: ${a}/${b} = …/${b*2}.`:entry.concept==='desimal'?`Tulis bagian berarsir sebagai desimal (boleh memakai koma).`:`Bagian berarsir ditulis …/${b}. Berapa pembilangnya?`;
+      q.prompt=entry.concept==='pecahan-senilai'?`Isi pecahan yang menunjukkan luas sama: ${a}/${b} = …/${b*2}.`:entry.concept==='desimal'?`Tulis bagian berwarna sebagai desimal (boleh memakai koma).`:`Bagian berwarna ditulis …/${b}. Berapa pembilangnya?`;
       transfer='Gambar utuh berukuran sama di kertas lain. Apakah pecahan berubah jika warna arsiran diganti? Jelaskan.';
       break;
     }
@@ -72,7 +72,7 @@ export function generateVisualQuestion(example:Example, seed:number):VisualQuest
       q.reasons=['Kalikan kedua banyaknya dengan faktor yang sama.','Tambahkan jumlah kelompok dengan isi satu kelompok.','Hitung hanya isi satu kelompok.']; q.correctReason=0;
       q.model={kind:'groups',values:[target,units],labels:['Acuan per kelompok'],summary:q.prompt}; q.hints=[first,second,q.explanation];
       concrete=vehicles?`Gunakan kartu ${noun}, bukan kendaraan di jalan. Pasangkan setiap kartu dengan ${units} kartu roda.`:`Susun kartu keranjang. Letakkan ${units} kartu ${noun} pada setiap keranjang.`;
-      bridge=vehicles?'Mobil digambar dari atas sehingga empat roda terlihat. Motor memiliki dua roda. Roda lepas di kelompok acuan menunjukkan hubungan, bukan tambahan kendaraan.':`Satu gambar keranjang mewakili wadah berisi ${units} buah. Keranjang bukan satu buah.`;
+      bridge=vehicles?(entry.theme==='mobil'?'Dari atas, terlihat empat roda tiap mobil.':'Setiap motor punya dua roda.')+' Roda lepas menunjukkan banyak roda untuk satu kendaraan.':`Satu gambar keranjang mewakili wadah berisi ${units} buah. Keranjang bukan satu buah.`;
       break;
     }
   }

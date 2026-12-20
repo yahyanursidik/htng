@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+import { useCallback, useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
   createInitialTenFrameState,
   reduceTenFrameState,
@@ -17,7 +17,7 @@ export function TenFrameActivity({ problem }: TenFrameActivityProps) {
   const startedAt = useRef<number | null>(null);
   const savedActivityId = useRef<string | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     startedAt.current = performance.now();
   }, []);
 
@@ -28,27 +28,18 @@ export function TenFrameActivity({ problem }: TenFrameActivityProps) {
     [problem],
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!state.complete || savedActivityId.current === problem.id) return;
     const elapsed = startedAt.current === null ? undefined : Math.round(performance.now() - startedAt.current);
     saveTenFrameAttempt(toTenFrameAttemptEvidence(problem, state, elapsed));
     savedActivityId.current = problem.id;
   }, [problem, state]);
 
-  const repeatInstruction = useCallback(() => {
-    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(problem.prompt);
-    utterance.lang = "id-ID";
-    window.speechSynthesis.speak(utterance);
-  }, [problem.prompt]);
-
   return (
     <TenFrame
       problem={problem}
       state={state}
       dispatch={dispatch}
-      onRepeatInstruction={repeatInstruction}
     />
   );
 }

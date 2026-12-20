@@ -1,0 +1,17 @@
+---
+import Listen from "./guide/Listen";
+import GradeArt from "./guide/GradeArt.astro";
+import {gradeDescriptions} from "../learning/curriculum/catalog";
+const {sound=false}=Astro.props;
+---
+<nav class="class-choices" aria-label="Pilih kelas">
+  {gradeDescriptions.map((description, i)=>
+    <div class="class-tile">
+    <a href={`/belajar/kelas-${i+1}`} class="class-choice" data-grade={i+1}>
+      <GradeArt grade={i+1}/><strong>Kelas {i+1}</strong>
+      <span>{description}</span>
+    </a>
+    {sound&&<Listen guidedOnly compact client:load label={`Dengar kelas ${i+1}`} text={`Kelas ${i+1}. ${description}.`}/>}
+    </div>
+  )}
+</nav>

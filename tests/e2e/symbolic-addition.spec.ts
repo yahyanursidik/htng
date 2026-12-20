@@ -6,7 +6,7 @@ test("child completes a visible-bridge symbolic addition activity with the keybo
   await expect(page.getByRole("img", { name: /Garis bilangan: mulai dari/ })).toBeVisible();
 
   const prompt = await page.getByRole("heading", { level: 1 }).textContent();
-  const matches = prompt?.match(/menunjukkan (\d+) mulai lalu (\d+) lompatan/);
+  const matches = prompt?.match(/Mulai dari (\d+)\. Maju (\d+) langkah/);
   if (!matches?.[1] || !matches[2]) throw new Error("Could not read SymbolicAddition addends from the prompt.");
   const total = Number(matches[1]) + Number(matches[2]);
   await page.locator(`input[name="symbolic-addition-result"][value="${total}"]`).focus();

@@ -13,24 +13,24 @@ describe("CPA interactions",()=>{
     render(<CPAGame gameId="gabungkan"/>);fireEvent.click(screen.getByRole("checkbox",{name:/Saya sudah mencoba/}));
     for(const name of ["Tambah ke Awal","Tambah ke Datang"])for(let i=0;i<2;i++)fireEvent.click(screen.getByRole("button",{name}));
     fireEvent.click(screen.getByRole("button",{name:"Periksa susunan"}));expect(screen.getByText(/Susunannya sesuai/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button",{name:"Gambar",exact:true}));expect(screen.getByRole("figure")).toHaveTextContent("Awal: 2; Datang: 2");
-    fireEvent.click(screen.getByRole("button",{name:"Simbol",exact:true}));const q=generateChallenge("gabungkan",0);
+    fireEvent.click(screen.getByRole("button",{name:"Gambar"}));expect(screen.getByRole("figure")).toHaveTextContent("Awal: 2; Datang: 2");
+    fireEvent.click(screen.getByRole("button",{name:"Simbol"}));const q=generateChallenge("gabungkan",0);
     fireEvent.input(screen.getByLabelText("Jawaban"),{target:{value:"4"}});fireEvent.click(screen.getByLabelText(q.reasons[1]!));fireEvent.click(screen.getByRole("button",{name:"Periksa simbol dan alasan"}));expect(screen.getByText(/Angkanya tepat/)).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText(q.reasons[0]!));fireEvent.click(screen.getByRole("button",{name:"Periksa simbol dan alasan"}));expect(screen.getByText(/^Ya\./)).toBeInTheDocument();
     const records=readCPAEvidence();expect(records).toHaveLength(3);expect(records[2]?.visited).toEqual(["concrete","pictorial","abstract"]);expect(records[2]?.physicalReported).toBe(true);expect(records[2]?.moves).toBe(4);expect(records[1]?.reasonCorrect).toBe(false);
   });
   it("keeps phases freely accessible; invalid answer is not an evaluated attempt",()=>{
-    render(<CPAGame gameId="desimal"/>);fireEvent.click(screen.getByRole("button",{name:"Simbol",exact:true}));
+    render(<CPAGame gameId="desimal"/>);fireEvent.click(screen.getByRole("button",{name:"Simbol"}));
     fireEvent.input(screen.getByLabelText("Jawaban"),{target:{value:"1e2"}});fireEvent.click(screen.getByRole("button",{name:"Periksa simbol dan alasan"}));expect(screen.getByRole("alert")).toHaveTextContent("Tulis angka");expect(readCPAEvidence()).toEqual([]);
     fireEvent.input(screen.getByLabelText("Jawaban"),{target:{value:"0,3"}});fireEvent.click(screen.getByRole("button",{name:"Periksa simbol dan alasan"}));expect(screen.getByRole("alert")).toHaveTextContent("Pilih alasan");
-    fireEvent.click(screen.getByRole("button",{name:"Benda",exact:true}));expect(screen.getByRole("checkbox")).not.toBeChecked();
+    fireEvent.click(screen.getByRole("button",{name:"Benda"}));expect(screen.getByRole("checkbox")).not.toBeChecked();
   });
   it("exchange and reverse exchange conserve value and support native buttons",()=>{
     render(<CPAGame gameId="tukar"/>);fireEvent.click(screen.getByRole("button",{name:"Ikat 10 satuan"}));expect(screen.getByRole("button",{name:"Ikat 10 satuan"})).toBeDisabled();
     expect(screen.getByText(/Nilai total: 32/)).toBeInTheDocument();fireEvent.click(screen.getByRole("button",{name:"Buka 1 puluhan"}));expect(screen.getByText(/Nilai total: 32/)).toBeInTheDocument();expect(screen.getByRole("button",{name:"Ikat 10 satuan"})).toBeEnabled();
   });
   it("fraction selection is reversible, labelled and uses pressed state not color alone",()=>{
-    render(<CPAGame gameId="bagian"/>);const unit=screen.getByRole("button",{name:"Unit 4",exact:true});expect(unit).toHaveAttribute("aria-pressed","false");fireEvent.click(unit);expect(unit).toHaveAttribute("aria-pressed","true");fireEvent.click(screen.getByRole("button",{name:"Periksa susunan"}));expect(screen.getByText(/Susunannya sesuai/)).toBeInTheDocument();fireEvent.click(unit);expect(unit).toHaveAttribute("aria-pressed","false");
+    render(<CPAGame gameId="bagian"/>);const unit=screen.getByRole("button",{name:"Unit 4"});expect(unit).toHaveAttribute("aria-pressed","false");fireEvent.click(unit);expect(unit).toHaveAttribute("aria-pressed","true");fireEvent.click(screen.getByRole("button",{name:"Periksa susunan"}));expect(screen.getByText(/Susunannya sesuai/)).toBeInTheDocument();fireEvent.click(unit);expect(unit).toHaveAttribute("aria-pressed","false");
   });
   it("hints progress to reasoning last, reset per example, storage failure is honest",()=>{
     render(<CPAGame gameId="gabungkan"/>);for(let i=0;i<3;i++)fireEvent.click(screen.getByRole("button",{name:`Petunjuk ${i}/3`}));

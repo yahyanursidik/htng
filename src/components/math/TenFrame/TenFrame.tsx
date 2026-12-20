@@ -1,3 +1,11 @@
+import {LabSteps} from "../../guide/LabPictures";
+import {MatchHand} from "../../guide/StepCoach";
+import {LabRepair} from "../../guide/LabRepair";
+import NumberRepair from "../../guide/NumberRepair";
+import {LabEnd,LabHint} from "../../guide/LabPictures";
+import {Hand} from "../../orchard/OrchardArt";
+import Icon from "../../guide/Icon";
+import LabVoice from "../../guide/LabVoice";
 import { useRef } from "preact/hooks";
 import type {
   InputMethod,
@@ -11,7 +19,6 @@ export interface TenFrameProps {
   problem: TenFrameProblem;
   state: TenFrameViewState;
   dispatch(intent: TenFrameIntent): void;
-  onRepeatInstruction?(): void;
 }
 
 function eventInputMethod(event: MouseEvent): InputMethod {
@@ -22,7 +29,6 @@ export function TenFrame({
   problem,
   state,
   dispatch,
-  onRepeatInstruction,
 }: TenFrameProps) {
   const [a, b] = problem.addends;
   const remainingCounters = b - state.placedBCount;
@@ -47,16 +53,10 @@ export function TenFrame({
     <section class="ten-frame-activity" aria-labelledby="ten-frame-prompt">
       <header class="ten-frame-activity__header">
         <h1 id="ten-frame-prompt">{problem.prompt}</h1>
-        <button
-          type="button"
-          class="text-action"
-          onClick={onRepeatInstruction}
-          aria-label="Ulangi instruksi dengan suara"
-        >
-          Ulangi instruksi
-        </button>
+        <LabVoice announcement={state.announcement} text={problem.prompt} label="Ulangi instruksi" accessibleLabel="Ulangi instruksi dengan suara"/>
       </header>
 
+      <div class="lab-sign" aria-hidden="true">{a} + {b} = {state.selectedAnswer??"?"}</div>
       <div class="ten-frame-workspace">
         <div
           class="ten-frame"
@@ -73,7 +73,7 @@ export function TenFrame({
             const isGroupA = slot < a;
             const isGroupB = slot >= a && slot < visibleTotal;
             return (
-              <span class="ten-frame__cell" aria-hidden="true" key={slot}>
+              <span class="ten-frame__cell" data-empty={slot===visibleTotal&&remainingCounters>0} aria-hidden="true" key={slot}>
                 {(isGroupA || isGroupB) && (
                   <span
                     class={`ten-frame__counter ten-frame__counter--${isGroupA ? "a" : "b"}`}
@@ -93,7 +93,7 @@ export function TenFrame({
                 return (
                   <button
                     type="button"
-                    class="source-counter"
+                    class="source-counter" data-invite={index===0}
                     key={counterId}
                     draggable
                     aria-label={`Tambahkan keping kuning ${index + 1} dari ${remainingCounters}`}
@@ -103,7 +103,7 @@ export function TenFrame({
                     }}
                     onClick={(event) => addCounter(counterId, eventInputMethod(event))}
                   >
-                    <span aria-hidden="true" />
+                    <span aria-hidden="true" />{index===0&&<Hand/>}
                   </button>
                 );
               })}
@@ -115,10 +115,11 @@ export function TenFrame({
       {answerReady && !state.complete && (
         <div class="answer-area">
           <fieldset class="answer-choices" role="radiogroup">
-            <legend>Berapa jumlah semuanya?</legend>
+            <legend><Icon name="touch" size={20}/> Berapa jumlah semuanya?</legend>
+            {state.status==="incorrect" && <LabSteps level={state.attempts} a={a} b={b} method="frame"/>}
             <div class="answer-choices__grid">
               {problem.answerOptions.map((value) => (
-                <label class="answer-choice" key={value}>
+                <label class="answer-choice" key={value} data-coach-match={state.status==="incorrect"&&state.attempts>=2&&value===a+b||undefined}>
                   <input
                     type="radio"
                     name="ten-frame-total"
@@ -127,6 +128,7 @@ export function TenFrame({
                     onChange={() => dispatch({ type: "select-answer", value })}
                   />
                   <span>{value}</span>
+                  {state.status==="incorrect"&&state.attempts>=2&&value===a+b&&<MatchHand/>}
                 </label>
               ))}
             </div>
@@ -138,18 +140,23 @@ export function TenFrame({
             data-state={state.status === "incorrect" ? "error" : "default"}
             onClick={() => dispatch({ type: "submit-answer" })}
           >
-            Cek jawaban
+            <Icon name="check" size={21}/> Cek jawaban
           </button>
         </div>
       )}
 
+      {state.status==="incorrect" && state.selectedAnswer!==undefined && (
+        <LabRepair level={state.attempts} field=".answer-choices">
+          <NumberRepair value={state.selectedAnswer} expected={a+b} scene={{topic:"ten-frame",values:[a,b]}}/>
+        </LabRepair>
+      )}
       {state.feedback && (
         <p
           class="learning-feedback"
           data-tone={state.feedback.tone}
           role={state.feedback.tone === "correct" ? "status" : undefined}
         >
-          {state.feedback.message}
+          <Icon name={state.feedback.tone==="correct"?"check":"repeat"} size={22}/> {state.feedback.message}
         </p>
       )}
 
@@ -158,7 +165,7 @@ export function TenFrame({
           {state.activeHint && (
             <aside class="hint-panel" aria-labelledby="hint-title">
               <h2 id="hint-title">Petunjuk {state.activeHint.level}</h2>
-              <p>{state.activeHint.content}</p>
+              <LabHint a={a} b={b} level={state.activeHint.level}/><p>{state.activeHint.content}</p>
             </aside>
           )}
           {state.revealedHintLevels.length < 5 && (
@@ -167,12 +174,13 @@ export function TenFrame({
               class="text-action"
               onClick={() => dispatch({ type: "request-hint" })}
             >
-              {state.revealedHintLevels.length === 0 ? "Petunjuk" : "Petunjuk berikutnya"}
+              <Icon name="hint" size={21}/> {state.revealedHintLevels.length === 0 ? "Petunjuk" : "Petunjuk berikutnya"}
             </button>
           )}
         </div>
       )}
 
+      {state.complete&&<LabEnd activity="A6" a={a} b={b} method="frame"/>}
       <p class="sr-only" aria-live="polite" aria-atomic="true">
         {state.announcement}
       </p>

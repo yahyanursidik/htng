@@ -24,14 +24,14 @@ and account/storage identifiers unchanged. The accessible home link is
 
 - Genre: playful, precise, calm during practice.
 - Catalogue pages: existing class/material catalogue, with direct links.
-- Homepage: text + mathematical part/whole preview, then class catalogue.
+- The homepage starts with a touch and keyboard exercise in counting, adding and removing apples. The class catalogue and the part/whole preview follow.
 - App/learning: existing single-task workspace; mathematical objects dominate.
 - Content: continuous readable document, no card around every section.
-- Navigation: solid slab with two-row mobile links, never a hidden required action.
-- Footer: green mast-headed band; learning pages use a quieter white variant.
+- The shared navigation pairs each destination with a labelled icon. On phones it sits below the brand and account or return link. Enlarged text can flow onto more rows.
+- The footer uses pale green on catalogue pages and white on learning pages.
 
-Consistency overrides macrostructure diversification across this app. No new
-route hierarchy, lesson logic or account features are part of this restyle.
+Keep the same links across the catalogue and the labs. Give a diagram space
+to show the mathematical relationship before presenting an explanation.
 
 ## Palette and contrast
 
@@ -42,9 +42,7 @@ established spacing and legacy token contract.
 - Paper: white, oklch(100% 0 0).
 - Primary fill: eager green, oklch(74.782% 0.22894 137.629), reference #58cc02.
 - Primary text: night ink, oklch(16.288% 0.09831 264.135). Never white on bright green.
-- Headings: darker green, oklch(54.901% 0.16333 136.017).
-- Links: readable blue, oklch(50.207% 0.10982 238.735).
-- Body: charcoal; helper text darker than reference #777777 for readable small text.
+- Learning pages use deep blue headings (#173859), blue links (#09649e), body text (#354e63), and helper text (#526579). See `src/styles/learning-shell.css`.
 - Focus: night ink, immediate 3px ring with offset.
 - A/B manipulatives: blue/yellow with solid/dashed boundaries and labels.
 - Hint/success/error: distinct text and semantic state, never color alone.
@@ -66,8 +64,8 @@ gradients, glass, floating chrome or spatial ornament.
 
 ## Motion and states
 
-No page reveals, timers or decorative loops. Only existing mathematical motion
-and a subtle button press remain. Reduced motion disables spatial press.
+Keep motion brief and tied to an action. A picked apple settles into the
+basket once. Reduced motion disables the animation and spatial press.
 Hover, focus, active, disabled, pending, error and success remain distinguishable;
 pending labels and errors remain real state, not new UI-only placeholders.
 No animated outline, resizing border on focus or reliance on hover alone.

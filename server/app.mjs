@@ -35,7 +35,7 @@ async function readBody(request) {
   catch (error) { if (error instanceof ApiError) throw error; throw new ApiError(400, 'Format data belum valid.'); }
 }
 
-export async function createApp({database = resolve('data/mathyahya.sqlite'), root = resolve('dist'), origin = 'http://127.0.0.1:4322', production = false, now = () => Date.now()} = {}) {
+export async function createApp({narrator = null, database = resolve('data/mathyahya.sqlite'), root = resolve('dist'), origin = 'http://127.0.0.1:4322', production = false, now = () => Date.now()} = {}) {
   const publicOrigin = new URL(origin).origin;
   if (production && !publicOrigin.startsWith('https://')) throw new Error('Produksi membutuhkan APP_ORIGIN HTTPS.');
   if (database !== ':memory:') mkdirSync(dirname(database), {recursive: true});
@@ -88,13 +88,38 @@ export async function createApp({database = resolve('data/mathyahya.sqlite'), ro
         const requested=decodeURIComponent(path); let file=resolve(root,`.${requested}`);
         requireValue(file===root||file.startsWith(root+sep),'Tidak diizinkan.',403);
         let details; try { details=await stat(file); if(details.isDirectory()) file=resolve(file,'index.html'); details=await stat(file); } catch { throw new ApiError(404,'Halaman tidak ditemukan.'); }
-        const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff2':'font/woff2','.woff':'font/woff','.svg':'image/svg+xml','.png':'image/png'};
+        const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff2':'font/woff2','.woff':'font/woff','.svg':'image/svg+xml','.png':'image/png','.mp3':'audio/mpeg'};
         response.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream'});
         if(method==='HEAD') response.end(); else createReadStream(file).pipe(response); return;
       }
       response.setHeader('Cache-Control','no-store');
       const session=sessionFor(request);
       if(method==='GET' && path==='/api/session') { send(200,sessionData(session)); return; }
+      if(path==='/api/pemandu'){
+        // Never host a publicly accessible speaker. Only the local app can synthesize.
+        const local=narrator&&['127.0.0.1','::1','::ffff:127.0.0.1'].includes(request.socket.remoteAddress)
+          && ['localhost','127.0.0.1','[::1]'].includes(new URL(publicOrigin).hostname);
+        if(method==='GET'){send(200,{mode:local?'local':'device'});return;}
+        requireValue(local&&method==='POST','Panduan lokal tidak aktif.',403);
+        requireValue(request.headers.origin===publicOrigin&&request.headers['sec-fetch-site']!=='cross-site'
+          &&request.headers['x-paham-pemandu']==='1','Buka panduan dari aplikasi ini.',403);
+        rateLimit(request,'pemandu',2400);
+        const body=await readBody(request);
+        requireValue(typeof body.text==='string'&&body.text.trim().length>0&&body.text.length<=1200
+          &&!/[\x00-\x08\x0b-\x1f@]/u.test(body.text)&&!body.text.includes('://'),'Ucapan tidak valid.');
+        const controller=new AbortController();
+        response.once('close',()=>controller.abort());
+        try{
+          const wav=await narrator.audio(body.text,controller.signal);
+          if(controller.signal.aborted)return;
+          response.writeHead(200,{'Content-Type':'audio/wav','Content-Length':wav.length,
+            'Cache-Control':'private, no-store','Cross-Origin-Resource-Policy':'same-origin'});
+          response.end(wav);
+        }catch{
+          if(!controller.signal.aborted)send(503,{error:'Suara belum tersedia. Coba ulangi.'});
+        }
+        return;
+      }
       const mutation=!['GET','HEAD'].includes(method);
       if(mutation) {
         requireValue(request.headers.origin===publicOrigin && request.headers['sec-fetch-site']!=='cross-site','Permintaan harus berasal dari aplikasi ini.',403);
@@ -158,6 +183,6 @@ export async function createApp({database = resolve('data/mathyahya.sqlite'), ro
       throw new ApiError(404,'Layanan tidak ditemukan.');
     } catch(error) { if(error instanceof ApiError) send(error.status,{error:error.message}); else { console.error('Request failed:',error.name); send(500,{error:'Server belum dapat memproses data. Coba lagi.'}); } }
   });
-  server.on('close',()=>db.close());
+  server.on('close',()=>{narrator?.close();db.close();});
   return server;
 }

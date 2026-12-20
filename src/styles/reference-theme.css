@@ -32,7 +32,6 @@ body :is(.number-line__start-option,.number-line__answer-choice,.answer-choice,.
 body :is(.story-problem__event-grid,.story-problem__number-grid,.explain-strategy__choices,.transfer__choices) label:has(input:checked) {
   color: var(--color-accent-ink);
 }
-body .number-line__marker,
 body .symbolic-addition__bridge-marker,
 body .symbolic-addition__equation>span:not(.symbolic-addition__operator),
 body .story-problem__equation>span {

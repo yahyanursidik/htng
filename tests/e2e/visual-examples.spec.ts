@@ -7,7 +7,10 @@ test('discover, read CPA and complete a different example using keyboard',async(
   await expect(page.getByRole('status')).toHaveText(/4 contoh/);
   await page.locator('#menjumlah').getByRole('link',{name:/Mangga/}).press('Enter');
   await expect(page.getByRole('heading',{name:'1. Benda nyata'})).toBeVisible();await expect(page.getByRole('heading',{name:'3. Simbol dan langkah'})).toBeVisible();
-  await page.getByRole('button',{name:'Coba latihan'}).press('Enter');await expect(page.getByRole('heading',{name:'Coba dengan bilangan berbeda'})).toBeFocused();
+  const start=page.getByRole('button',{name:'Coba latihan'});
+  await expect(start).toBeEnabled();
+  await start.press('Enter');
+  await expect(page.getByRole('heading',{name:'Coba dengan bilangan berbeda'})).toBeFocused();
   const q=exercise(getExample('mangga-menjumlah'),0).question;
   await page.getByLabel('Jawaban bilangan').fill(String(q.expected));await page.getByLabel(q.reasons[q.correctReason]!).check();await page.getByRole('button',{name:'Periksa jawaban'}).press('Enter');
   await expect(page.getByTestId('example-feedback')).toContainText('Jawaban bilangan tepat. Alasan tepat.');expect(writes).toEqual([]);

@@ -86,7 +86,7 @@ export function generateSymbolicAdditionProblem(
     equation: { left: candidate.a, operator: "+", right: candidate.b, equals: "=" },
     scaffold: config.scaffold,
     bridge,
-    prompt: `Garis bilangan menunjukkan ${candidate.a} mulai lalu ${candidate.b} lompatan. Lengkapi bentuk angkanya.`,
+    prompt: `Mulai dari ${candidate.a}. Maju ${candidate.b} langkah. Sampai di angka berapa?`,
     answerOptions,
   };
 }

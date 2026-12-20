@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+import { useCallback, useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
   createInitialSymbolicAdditionState,
   reduceSymbolicAdditionState,
@@ -18,26 +18,18 @@ export function SymbolicAdditionActivity({ problem, priorCorrectBridgeKeys = [] 
   const startedAt = useRef<number | null>(null);
   const savedActivityId = useRef<string | null>(null);
 
-  useEffect(() => { startedAt.current = performance.now(); }, []);
+  useLayoutEffect(() => { startedAt.current = performance.now(); }, []);
 
   const dispatch = useCallback((intent: SymbolicAdditionIntent) => {
     setState((current) => reduceSymbolicAdditionState(problem, current, intent, { priorCorrectBridgeKeys }));
   }, [problem, priorCorrectBridgeKeys]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!state.complete || savedActivityId.current === problem.id) return;
     const elapsed = startedAt.current === null ? undefined : Math.round(performance.now() - startedAt.current);
     saveSymbolicAdditionAttempt(toSymbolicAdditionAttemptEvidence(problem, state, elapsed));
     savedActivityId.current = problem.id;
   }, [problem, state]);
 
-  const repeatInstruction = useCallback(() => {
-    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(problem.prompt);
-    utterance.lang = "id-ID";
-    window.speechSynthesis.speak(utterance);
-  }, [problem.prompt]);
-
-  return <SymbolicAddition problem={problem} state={state} dispatch={dispatch} onRepeatInstruction={repeatInstruction} />;
+  return <SymbolicAddition problem={problem} state={state} dispatch={dispatch} />;
 }

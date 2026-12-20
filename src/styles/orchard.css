@@ -1,0 +1,137 @@
+.home-intro.orchard {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  align-items: center;
+  margin: 0;
+  gap: 0;
+  grid-template-columns: minmax(0,1fr);
+  background: #e2f7ff;
+  border-radius: 1.6rem;
+  color: var(--ink-deep);
+}
+.orchard-copy.page-heading {
+  padding: 1.45rem 1rem .65rem;
+  margin: 0;
+  text-align: center;
+  justify-self: center;
+  min-width: 0;
+  z-index: 1;
+}
+.orchard-copy.page-heading h1 {
+  color: var(--ink-deep);
+  margin: 0;
+  font-size: clamp(1.75rem,4.15vw,3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.orchard-copy h1 svg { color: var(--color-success); vertical-align: middle; }
+.orchard-copy.page-heading p { margin: .5rem 0 1.15rem; font-size: clamp(1.1rem,2vw,1.35rem); line-height: 1.35; }
+.orchard-copy.page-heading .pause-tip,.orchard-copy small { display: block; margin: .6rem 0; font-size: 1rem; }
+.orchard-tools, .fruit-choices, .orchard-continue {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+}
+.orchard :is(button,a) { gap: .55rem; font: 850 1.05rem/1.3 var(--font-display); white-space: normal; }
+.orchard .read-fruit {
+  background: white;
+  color: #124e75;
+  border-color: #5289ac;
+  border-bottom-width: 4px;
+  padding: .72rem 1.15rem;
+}
+.orchard .restart-fruit,.orchard-continue + .orchard-tools .read-fruit,
+.fruit-choices + .orchard-tools .read-fruit,.orchard .read-fruit[aria-pressed=true] {
+  background: white; border-color: #6587a2; color: var(--ink-deep); padding: .55rem .78rem;
+}
+.fruit-choices,.orchard-continue { margin-bottom: .95rem; }
+.fruit-choices button {
+  background: white; color: var(--color-link); border-color: #3278b5;
+  border-bottom-width: 4px; font-size: 1.8rem; min-width: 3.8rem; padding: .45rem;
+}
+.fruit-choices button[aria-pressed=true] { color: #7a4900; border-style: dashed; border-color: #a45e0c; background: #fff6c5; }
+.orchard-scene { position: relative; width: 100%; max-width: 36rem; aspect-ratio: 3 / 2; justify-self: center; align-self: end; margin-top: 1.2rem; }
+.orchard-tree { width: 100%; height: 100%; display: block; overflow: visible; position: absolute; inset: 0; }
+.orchard .tree-fruit, .orchard .fruit-basket {
+  position: absolute;
+  display: block;
+  border: none;
+  padding: 0;
+  min-height: 0;
+  background: none;
+  border-radius: 15%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.orchard .tree-fruit {
+  width: 18%;
+  min-width: 46px;
+  aspect-ratio: .96;
+  border-radius: 50%;
+  z-index: 2;
+}
+.orchard .tree-fruit[data-slot="0"] { top: 25%; left: 30%; }
+.orchard .tree-fruit[data-slot="1"] { top: 7%; left: 51%; }
+.orchard .tree-fruit[data-slot="2"] { top: 25%; left: 71%; }
+.orchard-apple { display: block; width: 100%; height: auto; pointer-events: none; }
+.pick-hand { position: absolute; z-index: 1; top: 71%; left: 59%; width: 66%; height: auto; pointer-events: none; }
+.orchard .tree-fruit:focus-visible,.orchard button.fruit-basket:focus-visible { outline: 4px solid #132c52; outline-offset: 2px; background: #fff9ca; }
+.orchard .fruit-basket { display: flex; flex-direction: column; justify-content: end; align-items: center; gap: 0; bottom: 5%; left: 4%; width: 44%; }
+.orchard-basket { position: relative; display: block; width: 100%; height: auto; }
+.picked-row { display: flex; width: 96%; justify-content: center; margin-bottom: -5%; }
+.picked-fruit { flex: 0 1 24%; min-width: 0; }
+.fruit-total {
+  display: grid; place-items: center;
+  position: absolute; bottom: 8%;
+  height: auto; width: 27%; aspect-ratio: 1;
+  background: #fffce1; color: #713312; border: 2px solid #a55920; border-radius: 24%;
+  font: 950 clamp(1rem,4vw,2rem)/1 var(--font-display);
+}
+.fruit-basket .pick-hand { width: 31%; top: 47%; left: 72%; }
+.removed-fruit { position: absolute; right: 10%; bottom: 7%; width: 12%; }
+.removed-fruit::before { content:""; position: absolute; width: 150%; left: -25%; bottom: -5%; background: white; border: 3px solid #326795; height: 26%; border-radius: 50%; z-index: -1; }
+.removed-fruit { isolation:isolate; }
+@media (min-width:36rem) and (max-width:49.99rem) {
+  .orchard-scene { max-width: 28rem; }
+  .orchard-copy.page-heading { padding-bottom: 0; }
+}
+@media(min-width:50rem) {
+  .home-intro.orchard { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); }
+  .orchard-copy.page-heading { padding: 2rem 0 3rem clamp(2rem,4vw,4rem); text-align: left; justify-self: start; }
+  .orchard-copy.page-heading p { margin-block: .85rem 1.45rem; }
+  .orchard-tools,.fruit-choices,.orchard-continue { justify-content: start; }
+  .orchard-scene { justify-self: end; }
+}
+@media(hover:hover) {
+  .orchard .tree-fruit:hover .orchard-apple { scale: 1.08; }
+  .fruit-choices button:hover { background: #fff9ca; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pick-hand { animation:show-touch .92s ease-in-out 2; }
+  .tree-fruit .orchard-apple { transition: scale .15s ease-out; }
+  @keyframes show-touch {55% {translate:-7% -9%;scale:.94;}}
+}
+.orchard .voice-guide {justify-content:center;}
+.orchard .fruit-choices button {flex-direction:column;gap:.25rem;min-width:4.45rem;padding:.48rem .65rem;}
+.quantity-dots {display:grid;grid-template-columns:repeat(3,7px);gap:4px;min-height:18px;justify-content:center;align-content:center;}
+.quantity-dots i {display:block;width:7px;height:7px;border-radius:50%;background:currentColor;}
+.orchard .fruit-choices .quantity-dots:has(i:nth-child(2):last-child) {grid-template-columns:repeat(2,7px);}
+.orchard .fruit-choices .quantity-dots:has(i:only-child) {grid-template-columns:7px;}
+.orchard .picked-fruit {position:relative;}
+@media(min-width:50rem) {.orchard .voice-guide {justify-content:start;}}
+
+.orchard-route {display:flex;align-items:center;justify-content:center;gap:1.7rem;margin:0 auto .8rem;}
+.orchard-route span {width:2.1rem;height:2.1rem;position:relative;display:grid;place-items:center;color:#315779;background:white;border:2px solid #94b7cc;border-radius:50%;}
+.orchard-route span+span::before {content:"";position:absolute;right:calc(100% + 2px);width:1.7rem;border-top:3px dotted #6791ac;}
+.orchard-route [data-now=true] {background:#ffdc6d;border-color:#92560e;color:#563006;}
+.orchard-route [data-done=true] {background:#1a703a;color:white;border-color:#1a703a;}
+.orchard .picked-fruit b {position:absolute;bottom:0;right:0;padding:.12em;background:#153e61;color:white;font:850 clamp(.875rem,3.8vw,1.35rem)/1 var(--font-display);text-align:center;min-width:1.3em;border-radius:50%;}
+.orchard .fruit-choices button[aria-pressed=true] span:first-child {display:flex;align-items:center;gap:.12rem;}
+@media(min-width:50rem){.orchard-route{justify-content:start;}}
+@media(prefers-reduced-motion:no-preference) {
+  .orchard .picked-fruit b {animation:fruit-number .4s ease-out backwards;}
+  @keyframes fruit-number {from{opacity:0;transform:translateY(-.45rem);}65%{transform:scale(1.25);}}
+}

@@ -1,0 +1,201 @@
+.ask-page .solo-finish .words-start {
+  flex-basis: 100%;
+}
+.word-helper {
+  font-weight: 800;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.2;
+}
+.word-helper input {
+  width: 22px;
+  height: 22px;
+  accent-color: #166998;
+  margin: 0;
+}
+.ask-page .open-record .word-rephrased {
+  background: #deefff;
+  color: #105789;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  justify-self: center;
+}
+.word-picture .pair-stage {
+  cursor: default;
+}
+.word-picture .ask-tools {
+  margin: 4px 0 0;
+}
+.word-field {
+  flex: 1 1 110px;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+.word-field > svg {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  color: #28597e;
+  pointer-events: none;
+}
+body .word-picture .ask-write .word-field textarea {
+  padding: 8px 7px 5px 38px;
+  font-weight: 800;
+  min-height: 61px;
+  field-sizing: content;
+  max-height: 8.5em;
+  scroll-margin-block: 10vh;
+  resize: none;
+}
+body .word-picture .ask-write .word-field textarea::placeholder {
+  opacity: 1;
+  color: #466582;
+}
+body .word-picture .word-tools .ask-send {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 56px;
+  box-shadow: none;
+  line-height: 1.05;
+}
+.word-picture .ask-write {
+  gap: 8px;
+  align-items: stretch;
+}
+.ask-page .word-message:not(:empty),
+.word-demo-total {
+  display: grid;
+  gap: 5px;
+  margin-top: 7px;
+}
+.word-message .free-miss > span,
+.word-reply > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1 1 110px;
+}
+.word-picture .word-message .free-miss {
+  color: #62400c;
+  background: #fff6db;
+  border: 2px solid #eebb65;
+  border-radius: 12px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.word-reply {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-radius: 15px 15px 15px 3px;
+  padding: 6px 8px;
+  color: #103f63;
+  line-height: 1.2;
+  background: #fff;
+  border: 2px solid #9fc1d9;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-align: left;
+}
+.word-reply strong {
+  border-radius: 11px 11px 3px;
+  padding: 5px 8px;
+  background: #d6f9e1;
+  color: #0b5833;
+  line-height: 1.12;
+  font-size: 1.16em;
+}
+.word-boxes {
+  width: min(100%, 320px);
+  margin: auto;
+  display: block;
+  fill: #123e60;
+}
+.word-demo > strong {
+  font-size: 1.15rem;
+}
+.word-speech {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  font-weight: 900;
+}
+.word-speech > svg {
+  flex: none;
+}
+.word-speech span {
+  padding: 10px;
+  background: #e5f5ff;
+  border-radius: 15px 15px 15px 2px;
+  border: 2px solid #6a9dbe;
+}
+.word-demo-total > strong {
+  font-size: 1.55rem;
+}
+@container (width < 19rem) {
+  .word-picture .word-field > svg {
+    display: none;
+  }
+  body .word-picture .ask-write .word-field textarea {
+    padding-left: 7px;
+  }
+  .word-picture .ask-write {
+    flex-wrap: wrap;
+  }
+  .word-picture .ask-send {
+    flex: 0 1 auto;
+  }
+  body .word-picture .word-tools .ask-send {
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 690px) {
+  .ask-page[data-format="word-inquiry"] .open-dots {
+    grid-template-columns: repeat(5, 12px);
+    gap: 3px 5px;
+    padding: 2px 5px;
+  }
+  .ask-page[data-format="word-inquiry"] .open-dots i {
+    height: 12px;
+    width: 12px;
+  }
+  .ask-page .word-picture .pair-stage {
+    max-width: 208px;
+  }
+  .word-picture .word-message:not(:empty) {
+    margin-top: 5px;
+  }
+  .word-picture .word-reply {
+    padding: 4px;
+    font-size: 0.95rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .word-appear,
+  .word-reply,
+  .word-speech span,
+  .word-demo-total > strong {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ask-arrive 0.32s ease-out;
+  }
+  .ask-page[data-format="word-inquiry"] .ask-unfold {
+    animation: none;
+  }
+  .ask-page[data-format="word-inquiry"] .ask-unfold .every-count {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ask-reveal 0.36s ease-out;
+  }
+}

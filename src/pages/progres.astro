@@ -1,5 +1,6 @@
 ---
+import LessonArt from "../components/guide/LessonArt";
 import AppLayout from "../layouts/AppLayout.astro";
 import Progress from "../components/account/Progress";
 ---
-<AppLayout title="Catatan belajar"><header class="page-heading"><h1>Lihat cara berpikir, bukan hanya skor.</h1><p>Gunakan catatan untuk memilih latihan berikutnya dan membahas alasan bersama anak.</p></header><Progress client:load/></AppLayout>
+<AppLayout title="Catatan belajar"><header class="page-heading"><div class="section-title"><LessonArt topic="diagram"/><h1>Catatan belajar</h1></div><p>Gunakan catatan untuk memilih latihan berikutnya dan membahas alasan bersama anak.</p></header><Progress client:load/></AppLayout>

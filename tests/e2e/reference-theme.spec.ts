@@ -5,7 +5,7 @@ test("reference theme preserves readable foregrounds, focus and mathematical cou
   await expect(page.locator('.math-preview .preview-dot')).toHaveCount(10); // 3 + 2, and the same 5 together.
   await expect(page.getByRole('figure')).toContainText('3 benda dan 2 benda menjadi 5.');
   await expect(page.locator('.brand')).toHaveCSS('font-family',/Nunito/);
-  const selectors=['body','.brand','.page-heading h1','.page-heading .muted','.home-intro .button','.site-header nav a','.site-footer a','.site-footer__brand'];
+  const selectors=['body','.brand','.page-heading h1','.orchard-copy p','.home-intro .read-fruit','.site-header nav a','.site-footer a','.site-footer__brand'];
   for(const selector of selectors){
     const contrasts=await page.locator(selector).evaluateAll(elements=>{
       const canvas=document.createElement('canvas');canvas.width=canvas.height=1;const ctx=canvas.getContext('2d',{willReadFrequently:true})!;
@@ -18,6 +18,7 @@ test("reference theme preserves readable foregrounds, focus and mathematical cou
         return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
       });
     });
+    expect(contrasts.length,selector).toBeGreaterThan(0);
     for(const contrast of contrasts)expect(contrast,selector).toBeGreaterThanOrEqual(4.5);
   }
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -26,7 +27,19 @@ test("reference theme preserves readable foregrounds, focus and mathematical cou
   await expect(start).toHaveCSS('transition-duration','0s');
   await start.press('Enter');await expect(page).toHaveURL(/\/belajar\/?$/);
   await page.goto('/daftar');await expect(page.getByRole('checkbox',{name:/Saya pendamping dewasa/})).toBeVisible();
-  await page.getByRole('checkbox',{name:'Tampilkan kata sandi'}).check();await expect(page.getByLabel('Kata sandi',{exact:true})).toHaveAttribute('type','text');
+  const toggle = page.getByRole('checkbox', {name: 'Tampilkan kata sandi'});
+  const password = page.getByLabel('Kata sandi', {exact: true});
+  const confirmation = page.getByLabel('Ulangi kata sandi');
+  await password.fill('contoh kata sandi');
+  await confirmation.fill('konfirmasi berbeda');
+  for (const visible of [true, false]) {
+    await toggle.setChecked(visible);
+    const type = visible ? 'text' : 'password';
+    await expect(password).toHaveAttribute('type', type);
+    await expect(confirmation).toHaveAttribute('type', type);
+    await expect(password).toHaveValue('contoh kata sandi');
+    await expect(confirmation).toHaveValue('konfirmasi berbeda');
+  }
 });
 
 test("shared theme leaves public pages and all existing labs usable on narrow screens",async({page})=>{

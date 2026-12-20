@@ -1,0 +1,287 @@
+/* Cover the source lesson and its operation while choosing a new strategy. */
+.solo-sheet[data-mixed="true"]::backdrop {
+  background: #183c58;
+}
+.solo-finish button.mixed-start {
+  width: 100%;
+  font-size: 1.08rem;
+}
+.mixed-page .solo-header {
+  padding-block: 6px;
+}
+.mixed-page .solo-path {
+  font-size: 1.25rem;
+  font-weight: 900;
+  gap: 7px;
+}
+.mixed-page .solo-path [data-done="true"] {
+  background: #e4f9e7;
+  border-color: #39865c;
+  color: #10582c;
+}
+body .mixed-page .solo-choices:has(> .step-coach[data-end="true"]) [data-coach-match="true"] > .match-hand {
+  right: 0;
+  top: -17px;
+}
+.mixed-page .solo-choices [data-previous="true"]::after {
+  top: -8px;
+  right: 0;
+}
+.mixed-page .solo-path [data-help="true"] {
+  background: #ffedb8;
+  border-color: #8d5b0c;
+  color: #754407;
+}
+.mixed-round,
+.mixed-summary,
+.mixed-clue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: stretch;
+  gap: 12px;
+}
+.mixed-round .solo-sign {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.mixed-round .solo-choices[data-field="method"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.mixed-round .solo-choices .step-coach {
+  margin-bottom: 10px;
+}
+body .mixed-round button.mixed-choice.quiet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 6px 3px;
+  margin: 0;
+  min-width: 0;
+  min-height: 96px;
+  border: 2px solid #326d95;
+  border-radius: 15px;
+  background: white;
+  color: #133e60;
+  box-shadow: 0 3px #326d95;
+  touch-action: manipulation;
+}
+body .mixed-round button.mixed-choice[aria-pressed="true"] {
+  border-color: #07538a;
+  background: #daefff;
+  box-shadow: 0 3px #07538a;
+}
+.mixed-strategy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  font: 900 clamp(0.9rem, 4.5cqi, 1.08rem)/1.15 var(--font-display);
+  color: #103957;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.mixed-strategy svg {
+  display: block;
+  width: min(100%, 102px);
+  height: auto;
+  flex: none;
+}
+.mixed-chosen,
+body .mixed-page button.mixed-chosen.quiet {
+  display: flex;
+  justify-self: center;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 3px 14px;
+  border: 2px solid #326d95;
+  border-radius: 13px;
+  color: #123e60;
+  background: white;
+}
+.mixed-chosen[data-kept="true"] {
+  color: #125c31;
+  background: #e4f9e7;
+  border-color: #237543;
+}
+.mixed-chosen .mixed-strategy,
+.mixed-clue .mixed-strategy {
+  flex-direction: row;
+  gap: 7px;
+}
+.mixed-chosen .mixed-strategy svg,
+.mixed-clue .mixed-strategy svg {
+  width: 55px;
+}
+.mixed-link,
+.mixed-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+.mixed-link .pair-picture,
+.mixed-record .pair-picture {
+  padding: 5px;
+  border-radius: 12px;
+}
+.mixed-wrong,
+.mixed-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+  padding: 4px;
+  border: 2px solid #287944;
+  border-radius: 12px;
+  background: #e4f9e7;
+  color: #115e32;
+}
+.mixed-wrong {
+  background: #fff1d7;
+  border: 2px dashed #97590f;
+  color: #894502;
+}
+.mixed-wrong > svg,
+.mixed-right > svg,
+.mixed-chosen > svg {
+  flex: none;
+}
+.mixed-link .mixed-strategy svg,
+.mixed-record .mixed-strategy svg {
+  width: min(100%, 80px);
+}
+.mixed-clue {
+  width: 100%;
+  gap: 4px;
+}
+.mixed-page .solo-review {
+  gap: 10px;
+}
+.mixed-page .visual-review[data-retry] {
+  margin: 0;
+}
+.mixed-page button.mixed-next {
+  min-height: 50px;
+  overflow-wrap: anywhere;
+}
+.mixed-record {
+  grid-template-columns: minmax(0, 1.4fr) 18px minmax(0, 1fr) 36px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid #d8e7f2;
+}
+.mixed-mark,
+.mixed-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 800;
+  color: #163f61;
+}
+.mixed-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e4f9e7;
+  color: #115e32;
+  border: 2px solid currentColor;
+}
+.mixed-record[data-method="together"] .mixed-mark {
+  background: #ffedb8;
+  color: #7c4907;
+}
+.mixed-key svg {
+  flex: none;
+}
+@media (max-height: 690px) {
+  .mixed-page,
+  .mixed-round,
+  .mixed-summary,
+  .mixed-page .solo-review {
+    gap: 7px;
+  }
+  .mixed-page .solo-header {
+    padding-block: 4px;
+  }
+  .mixed-round .solo-picture {
+    padding-block: 6px;
+    gap: 3px;
+  }
+  .mixed-page .solo-actions button {
+    padding-inline: 10px;
+    gap: 4px;
+    font-size: 1rem;
+  }
+  .mixed-round .solo-picture:not([data-topic="menghitung"]) .pair-stage {
+    max-width: 253px;
+  }
+  .mixed-round .solo-sign {
+    font-size: 1rem;
+  }
+  .mixed-round .solo-prompt {
+    font-size: 0.95rem;
+  }
+  .mixed-chosen .mixed-strategy svg {
+    width: 45px;
+  }
+  .mixed-round .mixed-strategy svg {
+    max-width: 80px;
+  }
+  .mixed-page .mixed-record .mixed-strategy svg {
+    max-width: 61px;
+  }
+  .mixed-page .mixed-record .pair-picture .pair-stage {
+    max-width: 126px;
+  }
+}
+@container (max-width:16rem) {
+  .mixed-round .solo-choices[data-field="method"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mixed-choice .mixed-strategy {
+    flex-direction: row;
+  }
+  .mixed-choice .mixed-strategy svg {
+    width: 40%;
+  }
+  .mixed-record {
+    grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr) 27px;
+    gap: 3px;
+  }
+  .mixed-mark {
+    width: 27px;
+    height: 27px;
+  }
+  .mixed-link {
+    gap: 3px;
+  }
+  .mixed-right,
+  .mixed-wrong {
+    flex-direction: column;
+  }
+  .mixed-page .solo-path {
+    gap: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mixed-link .mixed-right,
+  .mixed-clue .mixed-strategy {
+    animation: pair-appear 0.36s ease-out both;
+  }
+}

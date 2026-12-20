@@ -1,5 +1,5 @@
 # TECH ARCHITECTURE
-## Astro 7.2+ · Preact · Vercel
+## Astro 7.5 · Preact 11 · Node.js 26 LTS · SQLite
 
 ---
 
@@ -20,15 +20,21 @@
 ## 2. Recommended Stack
 
 ```text
-Astro 7.2+
-TypeScript
-Preact
+Astro 7.5
+TypeScript 6
+Preact 11
+Node.js 26 LTS dengan node:sqlite
 CSS variables / project design tokens
 Astro Content Collections
-Vitest
-Playwright
-Vercel
+Vitest 5 dengan jsdom 31
+Playwright 1.66
+Vercel untuk halaman statis
 ```
+
+Versi paket yang diuji tercatat di `package-lock.json`. Gunakan `npm ci` untuk memasangnya.
+
+- Proyek memakai TypeScript 6 karena [`astro check` masih bergantung pada API yang belum tersedia di TypeScript 7](https://github.com/withastro/roadmap/discussions/1321).
+- `overrides` di `package.json` menetapkan [`css-what` 8.1.0](https://github.com/fb55/css-what/releases/tag/v8.1.0) untuk SVGO dan pengurai HTML milik plugin Preact. Hapus pengaturan ini setelah keduanya mendukung versi yang sudah diperbaiki, lalu jalankan `npm audit` dan `npm run test:all`.
 
 Optional later:
 
@@ -281,11 +287,7 @@ Lakukan review regulasi privasi yang berlaku sebelum menyimpan data anak secara 
 
 ## 14. Vercel
 
-Untuk MVP static/local-first:
-- deploy Astro to Vercel;
-- gunakan server features hanya jika diperlukan.
-
-Jangan menambahkan database semata-mata karena deployment mendukungnya.
+Vercel dapat menyajikan halaman statis hasil build. Fitur akun dan catatan keluarga memerlukan server Node.js yang menjalankan `server/start.mjs`, akses `/api` dari origin yang sama, dan penyimpanan SQLite persisten. Lihat [kontrak server dan akun](SD-LEARNING-AND-ACCOUNTS.md).
 
 ---
 

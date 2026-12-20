@@ -45,6 +45,7 @@ export interface StoryProblemHint {
 export type StoryProblemIntent =
   | { type: "select-event"; value: StoryEventMeaning; input: StoryProblemInputMethod }
   | { type: "select-result"; value: number; input: StoryProblemInputMethod }
+  | { type: "retry-part" }
   | { type: "submit" }
   | { type: "request-hint" };
 

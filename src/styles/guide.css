@@ -1,0 +1,62 @@
+.voice-guide {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;max-width:100%;}
+.voice-guide .guide-toggle,.voice-guide .guide-repeat {
+  min-height:48px;min-width:48px;display:inline-flex;align-items:center;justify-content:center;
+  gap:.45rem;font:850 1rem/1.2 var(--font-display);border-radius:.9rem;
+  background:#e1f4ff;color:#094d79;border:2px solid #4786ae;border-bottom-width:4px;padding:.55rem .8rem;
+}
+.voice-guide .guide-toggle[aria-pressed=true] {background:#174d72;color:white;border-color:#123957;}
+.voice-guide .guide-toggle:hover,.voice-guide .guide-repeat:hover {color:#103d62;background:#ceebff;}
+.voice-guide .guide-repeat {padding:0;background:white;}
+.voice-guide small {display:block;flex-basis:100%;color:#634111;max-width:31rem;line-height:1.35;}
+.voice-guide button:focus-visible {outline:3px solid #125388;outline-offset:3px;}
+.prompt-controls {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;}
+.prompt-controls .listen {align-self:center;}
+.prompt-controls .listen-small .listen-action {min-height:48px;min-width:48px;}
+.class-banner .voice-guide {align-self:center;}
+@media (max-width:36rem){
+  .class-banner .voice-guide {grid-column:1/-1;justify-self:center;}
+  .class-banner .voice-guide+a {grid-column:1/-1;justify-self:center;}
+}
+.visual-example .example-modes .guide-toggle[aria-pressed=true] {background:#154f77;color:white;text-decoration:none;}
+.example-modes .voice-guide {margin-left:auto;}
+@media(max-width:35rem) {
+  .visual-example .example-modes {gap:.4rem;}
+  .visual-example .example-modes button {padding-inline:.6rem;}
+  .example-modes .voice-guide {margin-left:0;}
+}
+.cpa-game .feedback:not(:empty),.visual-example .example-feedback:not(:empty) {padding:.8rem 1rem;border-radius:1rem;color:#603911;background:#fff1cb;}
+.cpa-game .feedback[data-solved=true],.visual-example .example-feedback[data-solved=true] {color:#19471f;background:#e3f7d7;}
+@media(prefers-reduced-motion:no-preference){
+  .practice .mark-apple[aria-pressed=true] span,.example-unit[aria-pressed=true] .example-mark,
+  .cpa-cell[aria-pressed=true],
+  .practice .digit-choices button[aria-pressed=true],.finished-mark, .cpa-game .cpa-dot:last-child,
+  .coaching .coach-head svg,.step-actions button .guide-icon {animation:tap-pop .27s ease-out;}
+  @keyframes tap-pop {0%{transform:scale(.75)} 60%{transform:scale(1.08)} 100%{transform:scale(1)}}
+  .practice .coaching,.guide-entrance,.visual-example .example-feedback:not(:empty),.cpa-game .feedback:not(:empty) {animation:show-in .24s ease-out;}
+  @keyframes show-in {from{transform:translateY(7px);opacity:.65}}
+  .cpa-game .top-layer,.practice .top-layer,.worked-board .top-layer {animation:add-row .36s ease-out;}
+  .group-board .pebbles:not(.slot-guide) i:last-child,.cpa-picture .pebbles i:last-child,
+  .recipe-board>div:last-child,.balance .moved,.integer-track [data-active=true] span,
+  .practice .data-cards li.middle,.practice .clock-steps span:last-child,
+  .paired-apples.paired .apple-columns,.example-unit[data-moved=true] {animation:add-row .34s ease-out;}
+  @keyframes add-row {from{transform:translateY(-8px);opacity:.5}}
+  .trace-model g text,.measure-art g text,.turn-art text,.hundred .painted b,
+  .unit-strip [data-cut=half] {animation:show-in .28s ease-out;}
+  .measure-art path[stroke-width="7"],.trace-model path[stroke-width="6"] {stroke-dasharray:260;animation:follow-edge .45s ease-in-out;}
+  @keyframes follow-edge {from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+  .clock-model svg path[transform],.turn-art svg>g[transform] {transition:transform .45s ease-in-out;}
+  .unit-strip>span,.price-strip>span,.measure-art rect,.compare-bars i,.bundle i {transition:fill .28s ease,background-color .28s ease;}
+  .practice-path [aria-current=step] .guide-icon,.practice .continue-lesson svg {animation:tap-pop .5s ease-out 2;}
+}
+
+.digit-choices {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;width:100%;}
+.digit-choices button {font:900 1.5rem var(--font-display);min-height:48px;padding:.45rem 0;}
+.digit-choices button[aria-pressed=true] {background:#d8f6ba;color:#1c4e1f;border-color:#287435;border-width:3px;}
+.reason-options .play-reasons {justify-self:start;gap:.5rem;padding:.5rem .7rem;min-height:48px;}
+.reason-read[data-speaking=true] label {background:#fff1bf;box-shadow:0 0 0 3px #ae6500;}
+@container (width < 18rem) {
+  .digit-choices {gap:4px;}
+}
+@container (width < 15rem) {
+  .digit-choices {grid-template-columns:repeat(auto-fit,minmax(min(100%,44px),1fr));}
+}

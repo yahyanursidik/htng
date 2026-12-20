@@ -23,13 +23,15 @@ Scope approved: materi umum SD kelas 1–6, fokus pemahaman konsep; parent/compa
 
 ## Learning engine
 
-`catalog.ts` holds stable IDs, grade, domain, objective, concept explanation, prerequisite and offline application. `engine.ts` is deterministic pure logic imported by both browser and Node backend. Node 24+ supports the erasable TypeScript used here; do not introduce runtime TypeScript features or client-only imports into these shared files.
+`catalog.ts` holds stable IDs, grade, domain, objective, concept explanation, prerequisite and offline application. `engine.ts` is deterministic pure logic imported by both browser and Node backend. The backend runs on Node.js 26 LTS and strips TypeScript types directly. Keep these shared files free of runtime TypeScript features and client-only imports.
 
 Generator inputs are stable lesson ID and integer seed in 0..2147483647. The bounded PRNG constructs numbers, prompt, unit, expected answer, model specification, explanation, three reason choices and correct index. No network/AI dependence. All grade lessons have implementations; unknown IDs and invalid seeds fail closed.
 
 Model kinds: counters, equal groups, base-ten rods, equal fraction strips, unit grids, polygons, unit bars, number lines and labelled numerical values. Quantity is bounded; large two-digit operations use place-value explanation rather than hundreds of individual dots. Subtraction marks removed members of the original group, not an extra group to count. Negative-number lines remain a single spatial line at mobile widths. Fraction partitions are equal; selection is marked by slash as well as colour. Volume explicitly shows one layer and states how many equal layers compose the box.
 
-Five-question session: see model → enter numeric answer → choose mathematical reason → check → informative feedback → retry or advance. Skipping is allowed and not treated as a wrong submission. The model is initially shown in rounds 1–2, hidden at first in rounds 3–5; children can always restore it. Counter buttons mark/unmark one object without changing quantity. Model interaction is supportive; it is not a claim of demonstrated strategy.
+A session has five questions. Each child can inspect the picture, give a number, select a reason, check the result, and retry or continue. Skipped questions remain separate from wrong answers. Pictures are visible on the first two questions. Tasks such as counting, reading a graph, or finding the median keep their data visible in all five rounds. On other tasks children can first try the written question from round three onward, then reopen the picture or ask for a hint. Hiding and reopening the same picture preserves the child's markings. Moving to a new question clears them.
+
+The orchard on the homepage is an unscored introduction. Its state is in memory only. Optional speech reads authored instructions and choices, and can count fruit on demand. It does not read free text, typed answers, or account data. See [the interface review](AUDIT-UI-SD.md).
 
 Answer parsing accepts signed integers and decimals with comma or dot. Scientific notation, expressions, thousands separators, blank/non-finite inputs are rejected. Inputs explicitly explain this, including Rupiah answers. Evaluator checks answer and reason independently. Correct arithmetic with incorrect reason asks the child to review their explanation. Hints: concept reminder → guided approach → worked explanation. Help can be repeated through the model/visible hint, no time limit.
 

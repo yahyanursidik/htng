@@ -17,8 +17,16 @@ test("parent registers, creates profile, learns, sees progress, logs out and log
 test("guest can finish five questions with keyboard and has separate local evidence",async({page})=>{
   await page.goto('/belajar/menghitung');await expect(page.getByText(/Mode tamu/)).toBeVisible();
   for(let round=0;round<5;round++){
-    if(round>=2)await page.getByRole('button',{name:'Tampilkan model'}).click();
+    await expect(page.getByRole('button',{name:'Tutup gambar'})).toHaveAttribute("aria-expanded","true");
+    if(round>=2){
+      await page.getByRole('button',{name:'Tutup gambar'}).click();
+      await expect(page.getByRole('figure')).toHaveCount(0);
+      await page.getByRole('button',{name:'Lihat gambar'}).click();
+    }
     const counters=page.getByRole('button',{name:/^Benda \d/});const count=await counters.count();await counters.first().focus();await page.keyboard.press('Enter');await expect(counters.first()).toHaveAttribute('aria-pressed','true');
+    await page.getByRole('button',{name:'Tutup gambar'}).click();
+    await page.getByRole('button',{name:'Lihat gambar'}).click();
+    await expect(counters.first()).toHaveAttribute('aria-pressed','true');
     await page.getByLabel('Jawaban',{exact:true}).fill(String(count));await page.getByRole('radio',{name:'Setiap benda dihitung satu kali.'}).check();await page.getByRole('button',{name:'Periksa jawaban'}).click();await expect(page.getByText(/^Ya\./)).toBeVisible();await page.getByRole('button',{name:round===4?'Selesaikan sesi':'Soal berikutnya'}).click();
   }
   await expect(page.getByRole('heading',{name:'Sesi selesai'})).toBeVisible();await expect(page.getByText(/5 dari 5 soal/)).toBeVisible();await page.getByRole('link',{name:'Catatan belajar',exact:true}).click();await expect(page.getByText(/5 soal berbeda/)).toBeVisible();
@@ -33,5 +41,15 @@ test("all grade lesson routes render models and responsive accessible controls",
 });
 test("every implemented lesson hydrates with answer, model and reasoning",async({page})=>{
   test.setTimeout(60000);
-  for(const lesson of lessons){await page.goto(`/belajar/${lesson.id}`);await expect(page.getByText(/Mode tamu/)).toBeVisible();await expect(page.getByRole('heading',{level:1})).toHaveText(lesson.title);await expect(page.getByRole('radio')).toHaveCount(3);await expect(page.getByRole('figure')).toBeVisible();await expect(page.getByRole('textbox',{name:/Jawaban/})).toBeVisible();}
+  for (const lesson of lessons) {
+    await page.goto(`/belajar/${lesson.id}`);
+    await expect(page.getByText(/Mode tamu/)).toBeVisible();
+    await expect(page.getByRole("heading",{level:1})).toHaveText(lesson.title);
+    await expect(page.getByRole("radio")).toHaveCount(3);
+    const models=page.getByRole("figure");
+    const count=["tambah-puluhan","kurang-puluhan"].includes(lesson.id)?2:1;
+    await expect(models).toHaveCount(count);
+    for(let i=0;i<count;i++)await expect(models.nth(i)).toBeVisible();
+    await expect(page.getByRole("textbox",{name:/Jawaban/})).toBeVisible();
+  }
 });

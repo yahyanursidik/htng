@@ -28,7 +28,12 @@ describe("TenFrame activity", () => {
     const problem = renderActivity();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(problem.prompt);
     expect(screen.getByRole("img", { name: /Bingkai sepuluh/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Ulangi instruksi dengan suara" })).toBeInTheDocument();
+    const repeat = { name: "Ulangi instruksi dengan suara" };
+    expect(screen.queryByRole("button", repeat)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Pandu aku" }));
+    expect(screen.getByRole("button", repeat)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Matikan suara" }));
+    expect(screen.queryByRole("button", repeat)).not.toBeInTheDocument();
   });
 
   it("accepts pointer drag-and-drop into the frame", () => {

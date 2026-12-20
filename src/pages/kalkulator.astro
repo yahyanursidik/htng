@@ -1,9 +1,15 @@
 ---
+import Icon from "../components/guide/Icon";
+import GuideButton from "../components/guide/GuideButton";
+import LessonArt from "../components/guide/LessonArt";
 import AppLayout from "../layouts/AppLayout.astro";
 import ExplainingCalculator from "../components/learning/ExplainingCalculator";
 ---
 <AppLayout title="Kalkulator penjelas" description="Kalkulator tambah, kurang, kali, dan bagi dengan langkah penyelesaian dan cara memeriksa hasil untuk anak SD.">
-  <header class="page-heading"><h1>Kalkulator yang menjelaskan.</h1><p>Tulis dua bilangan, pilih operasi, lalu pahami cara mendapatkan hasilnya. Boleh mulai tanpa akun. Pilih Cara biasa atau Bersusun untuk melihat hubungan nilai tempat.</p><a class="back-link" href="/bersusun">Panduan bersusun →</a></header>
+  <header class="page-heading"><div class="section-title"><LessonArt topic="calculator"/><h1>Kalkulator penjelas</h1></div>
+    <p>Ketuk gambar untuk mencoba. Atau isi dua angka sendiri.</p>
+    <div class="actions"><GuideButton client:load autoRead={false} text="Ketuk gambar. Tekan segitiga untuk melihat caranya."/><a class="back-link" href="/bersusun"><Icon name="table"/>Panduan bersusun</a></div>
+  </header>
   <ExplainingCalculator client:load />
   <noscript><p>Kalkulator membutuhkan JavaScript. <a href="/belajar">Buka materi konsep</a> untuk membaca contoh benda, gambar, dan simbol tanpa JavaScript.</p></noscript>
 </AppLayout>

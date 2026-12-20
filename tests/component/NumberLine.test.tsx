@@ -23,7 +23,12 @@ describe("NumberLine activity", () => {
     expect(screen.getByRole("img", { name: /Garis bilangan dari 0 sampai 10/ })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: `Mulai dari ${problem.startValue}` })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Hitung dari 0" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Ulangi instruksi dengan suara" })).toBeInTheDocument();
+    const repeat = { name: "Ulangi instruksi dengan suara" };
+    expect(screen.queryByRole("button", repeat)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Pandu aku" }));
+    expect(screen.getByRole("button", repeat)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Matikan suara" }));
+    expect(screen.queryByRole("button", repeat)).not.toBeInTheDocument();
   });
 
   it("uses keyboard activation for counting-on and persists local evidence", async () => {

@@ -1,0 +1,265 @@
+/* The amber part is the child's choice. The blue surface replays the comparison. */
+.repair,
+.visual-review[data-retry="true"] {
+  display: grid;
+  width: min(100%, 390px);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 10px;
+  margin: 12px auto;
+  color: #123e60;
+}
+.repair {
+  scroll-margin-block: 20px;
+}
+.visual-review[data-retry="true"] > span {
+  min-height: 48px;
+  padding: 4px;
+}
+.visual-review[data-retry="true"] > span[data-ok="false"] {
+  position: relative;
+  border: 2px dashed #ad671a;
+  border-radius: 16px;
+  background: white;
+}
+.repair-method {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  position: relative;
+}
+.repair-method .method-still,
+:is(.repair, .visual-review) button.repair-play.quiet {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  column-gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  margin: 0;
+  padding: 4px 6px;
+  box-sizing: border-box;
+}
+.repair-method .method-still {
+  padding-bottom: 12px;
+}
+.repair-method .method-still > .guide-icon {
+  background: #ffda7a;
+  color: #663500;
+  border-radius: 50%;
+  padding: 5px;
+  width: 30px;
+  height: 30px;
+}
+.repair-method .repair-arrow {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 26px);
+  translate: -50% -50%;
+  height: 24px;
+  width: 28px;
+  color: #114c78;
+  background: white;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+.repair-arrow svg {
+  transform: rotate(90deg);
+}
+:is(.repair, .visual-review) button.repair-play.quiet {
+  background: #e7f5ff;
+  color: #123e60;
+  border: 0;
+  border-radius: 11px;
+  box-shadow: none;
+  text-decoration: none;
+  white-space: normal;
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+:is(.repair, .visual-review) .repair-method button.repair-play.quiet {
+  padding-top: 12px;
+}
+:is(.repair, .visual-review) button.repair-play.quiet:is(:hover, :focus-visible, [data-preview]) {
+  background: #dcf2ff;
+  color: #123e60;
+  box-shadow: inset 0 0 0 2px #246e9e;
+}
+:is(.repair, .visual-review) button.repair-play.quiet:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.repair-art {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+:is(.visual-review, .repair) :is(.repair-art, .method-still) > svg:not(.guide-icon) {
+  width: min(100%, 244px);
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+.repair-control {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  position: relative;
+  background: #1267a1;
+  color: white;
+  border: 2px solid #074b7d;
+  border-bottom-width: 4px;
+  border-radius: 50%;
+  flex: none;
+}
+.repair-control > i {
+  position: absolute;
+  bottom: 3px;
+  max-width: 72%;
+  height: 3px;
+  background: #ffde82;
+  border-radius: 4px;
+}
+.repair-play[data-preview] .repair-control {
+  background: #ffdb78;
+  color: #563600;
+  border-color: #865206;
+}
+.repair-play[data-preview] .repair-control > i {
+  background: #563600;
+}
+.repair-long {
+  display: grid;
+  overflow-wrap: anywhere;
+  gap: 5px;
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+.repair-long > span:first-child {
+  color: #864100;
+}
+.repair-long [data-gap] {
+  font-size: 1.5rem;
+  color: #115785;
+}
+.repair > span.repair-method {
+  padding: 4px;
+  border: 2px dashed #ad671a;
+  border-radius: 16px;
+  background: white;
+}
+.cpa-review:has(.feedback:empty):has(.error:empty) {
+  display: none;
+}
+.cpa-review .feedback-actions {
+  padding-block: 14px 4px;
+}
+.practice-result,
+.review-block,
+.cpa-review {
+  scroll-margin-block: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .repair-play:not([data-preview]) [data-gap],
+  .method-still [data-gap] {
+    animation: show-difference 0.54s ease-out backwards;
+  }
+  @keyframes show-difference {
+    from {
+      opacity: 0.15;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.repair .repair-keep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px;
+  font: 900 1.35rem/1.3 var(--font-display);
+  border: 2px solid #328249;
+  background: white;
+  border-radius: 12px;
+}
+.repair-keep .guide-icon {
+  background: #167036;
+  color: white;
+  padding: 4px;
+  border-radius: 50%;
+}
+body :is(.activity-page, .coaching, .cpa-review, .review-block) button.repair-back {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-self: center;
+  justify-content: center;
+  min-height: 50px;
+  max-width: 100%;
+  white-space: normal;
+  padding: 8px 16px;
+  border: 2px solid var(--color-accent-edge);
+  border-bottom-width: 4px;
+  color: var(--color-accent-ink);
+  border-radius: 14px;
+  background: var(--color-accent);
+  flex-wrap: wrap;
+  min-width: 0;
+  font: 800 1.05rem/1.2 var(--font-display);
+  cursor: pointer;
+}
+body .repair-back:disabled {
+  opacity: 0.6;
+}
+.review-block .repair-back,
+.coach-controls button.repair-back {
+  flex: auto;
+  width: 100%;
+}
+body
+  :is(.practice, .visual-example, .cpa-game):has(.visual-review[data-retry="true"])
+  form
+  button[type="submit"],
+body
+  .activity-page
+  section:has(.repair)
+  :is([data-state="error"], .transfer__primary, .explain-strategy__primary) {
+  color: #164969;
+  background: white;
+  border-color: #7796b0;
+  outline: none;
+}
+body .activity-page section:has(.repair) button:focus-visible,
+body
+  :is(.practice, .visual-example, .cpa-game):has(.visual-review[data-retry="true"])
+  form
+  button[type="submit"]:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.repair-back .guide-icon {
+  flex: none;
+}
+.orchard-copy .repair {
+  margin-block: 0;
+}
+
+/* A faint outline at the start keeps the first manual step visible. */
+.repair-play[data-preview="0"]
+  .repair-art
+  [data-state="before"]:is([data-effect="show"], [data-effect="trace"]) {
+  opacity: 0.18;
+}
